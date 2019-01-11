@@ -45,7 +45,7 @@
   Only if you want to modify wallet protobuf message, then you should install Google Protobuf. Make sure protoc is in PATH environment.
 
 ## Source Code
-Download source code from [Release page](../../releases) or clone the repository:``` git clone http://github.com/aionnetwork/aionr.git ```
+Download source code from [Release page](../releases) or clone the repository:``` git clone http://github.com/aionnetwork/aionr.git ```
 
 ## Build Kernel
 In aion_rust directory, run:
@@ -74,7 +74,7 @@ package/
 ```
 
 ## Launch Rust Kernel
-Go to `package/<Users_Defined_Package_Name>`, and go to [User Manual](../User-Manual#launch-rust-kernel).
+Go to `package/<Users_Defined_Package_Name>`, and go to [User Manual](./User-Manual#launch-rust-kernel).
 
 ## Configuration and Genesis File Locations
 The configuration and genesis files are generated under each network folder in `aionr/package/<Users_Defined_Package_Name>`.
