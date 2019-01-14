@@ -1,5 +1,5 @@
 **Basic**
-- [Home](https://github.com/aionnetworkp/aionr/wiki)
+- [Home](./)
 - [User Manual](./User-Manual)
 
 **Kernel Configuration**
