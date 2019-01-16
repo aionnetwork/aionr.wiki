@@ -245,11 +245,19 @@ To check all options of Rust Kernel, run ` ./aion -h `, or visit [Aion Rust Kern
 More Examples:[Kernel Deployment Examples](./Kernel-Deployment-Examples)
 
 ## Mining
-Unlike [Java Kernel](https://github.com/aionnetwork/aion), aion-rust Kernel do not have an internal miner. In order to allow miners/mining pool connections, Rust Kernel requests an author by launching Kernel with `--author=<an aion account where the rewards go>`, Or add author under cofiguration mining section:
+Unlike [Java Kernel](https://github.com/aionnetwork/aion), Aion(Rust) Kernel do not have an internal miner. In order to allow miners/mining pool connections, Rust Kernel requests an author by launching Kernel with `--author=<an aion account where the rewards go>`, Or add author under cofiguration mining section:
 ```toml
 [mining]
 author = "an aion account where the rewards go"
 ```
+Aion(Rust) Kernel only reseals the local transactions by default. To seal the transactions from other nodes, edit configuration:
+```toml
+[mining]
+reseal_on_txs = "all"   #reseal all the transactions from both the local node and the external nodes
+# OR
+reseal_on_txs = "ext"   #reseal only the transactions from the external nodes
+```
+check all `reseal_on_txs` options in [CMD-&-Config](./CMD-&-Config#reseal-on-txs).
 
 ### Miner for Rust Kernel
 External Miner for Rust Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for Rust Kernel is 8008. You can edit it in Configuration:
