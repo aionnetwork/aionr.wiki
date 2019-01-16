@@ -1214,7 +1214,7 @@ $ aion --wallet-interface=[IP]
 ```
 * e.g.:`--wallet-interface=local ` 
 
-Specify the hostname portion of the Wallet API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
+Specify the hostname portion of the Wallet API server, IP should be an interface's IP address, or "all" (all interfaces) or "local". "all" means 0.0.0.0 , "local" means 127.0.0.1 .  
 *default: "local"*  
 >**config:**  
 >```
@@ -1365,7 +1365,11 @@ $ aion --reseal-on-txs=[SET]
 ```
 * e.g.:`--reseal-on-txs=own ` 
 
-Specify which transactions should force the node to reseal a block. SET is one of: none - never reseal on new transactions; own - reseal only on a new local transaction; ext - reseal only on a new external transaction; all - reseal on all new transactions.  
+Specify which transactions should force the node to reseal a block. SET is one of: 
+  1. none - never reseal on new transactions; 
+  2. own - reseal only on a new local transaction; 
+  3. ext - reseal only on a new external transaction; 
+  4. all - reseal on all new transactions.  
 *default: "own"*  
 >**config:**  
 >```
@@ -1421,7 +1425,10 @@ $ aion --relay-set=[SET]
 ```
 * e.g.:`--relay-set=cheap ` 
 
-Set of transactions to relay. SET may be: cheap - Relay any transacticon in the queue (this may include invalid transactions); strict - Relay only executed transactions (this guarantees we don't relay invalid transactions, but means we relay nothing if not mining); lenient - Same as strict when mining, and cheap when not.  
+Set of transactions to relay. SET may be: 
+  1. cheap - Relay any transacticon in the queue (this may include invalid transactions); 
+  2. strict - Relay only executed transactions (this guarantees we don't relay invalid transactions, but means we relay nothing if not mining); 
+  3. lenient - Same as strict when mining, and cheap when not.  
 *default: "cheap"*  
 >**config:**  
 >```
@@ -1477,7 +1484,10 @@ $ aion --tx-queue-strategy=[S]
 ```
 * e.g.:`--tx-queue-strategy=gas_price ` 
 
-Prioritization strategy used to order transactions in the queue. S may be: gas - Prioritize txs with low gas limit; gas_price - Prioritize txs with high gas price; gas_factor - Prioritize txs using gas price and gas limit ratio.  
+Prioritization strategy used to order transactions in the queue. S may be: 
+  1. gas - Prioritize txs with low gas limit; 
+  2. gas_price - Prioritize txs with high gas price; 
+  3. gas_factor - Prioritize txs using gas price and gas limit ratio.  
 *default: "gas_price"*  
 >**config:**  
 >```
