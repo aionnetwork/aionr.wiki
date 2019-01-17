@@ -54,8 +54,6 @@ Parameter prioritization at startup： CMD > config > default
 >
 >> [Operating Options](#operating-options)  
 >>
->>> [no persistent txqueue](#no-persistent-txqueue)  
->>>
 >>> [chain](#chain)  
 >>>
 >>> [keys path](#keys-path)  
@@ -108,21 +106,23 @@ Parameter prioritization at startup： CMD > config > default
 >>>
 >> [RPC Options](#rpc-options)  
 >>
->>> [no jsonrpc](#no-jsonrpc)  
+>>> [rpc processing threads](#rpc-processing-threads)  
 >>>
->>> [jsonrpc port](#jsonrpc-port)  
+>> [Http Options](#http-options)  
+>>
+>>> [no http](#no-http)  
 >>>
->>> [jsonrpc interface](#jsonrpc-interface)  
+>>> [http port](#http-port)  
 >>>
->>> [jsonrpc apis](#jsonrpc-apis)  
+>>> [http interface](#http-interface)  
 >>>
->>> [jsonrpc hosts](#jsonrpc-hosts)  
+>>> [http apis](#http-apis)  
 >>>
->>> [jsonrpc cors](#jsonrpc-cors)  
+>>> [http hosts](#http-hosts)  
 >>>
->>> [jsonrpc server threads](#jsonrpc-server-threads)  
+>>> [http cors](#http-cors)  
 >>>
->>> [jsonrpc processing threads](#jsonrpc-processing-threads)  
+>>> [http server threads](#http-server-threads)  
 >>>
 >> [WebSockets Options](#websockets-options)  
 >>
@@ -224,6 +224,8 @@ Parameter prioritization at startup： CMD > config > default
 >>>
 >> [Database Options](#database-options)  
 >>
+>>> [no persistent txqueue](#no-persistent-txqueue)  
+>>>
 >>> [disable wal](#disable-wal)  
 >>>
 >>> [scale verifiers](#scale-verifiers)  
@@ -276,8 +278,6 @@ You can use `$ ./aion --no-config` to start aion without config file.
 **Table of config contents**  
 > [aion](#operating-options)  
 >
->> [no_persistent_txqueue](#no-persistent-txqueue)  
->>
 >> [chain](#chain)  
 >>
 >> [keys_path](#keys-path)  
@@ -314,21 +314,23 @@ You can use `$ ./aion --no-config` to start aion without config file.
 >>
 > [rpc](#rpc-options)  
 >
->> [disable](#no-jsonrpc)  
+>> [processing_threads](#rpc-processing-threads)  
 >>
->> [port](#jsonrpc-port)  
+> [http](#http-options)
+>
+>> [disable](#no-http)  
 >>
->> [interface](#jsonrpc-interface)  
+>> [port](#http-port)  
 >>
->> [apis](#jsonrpc-apis)  
+>> [interface](#http-interface)  
 >>
->> [hosts](#jsonrpc-hosts)  
+>> [apis](#http-apis)  
 >>
->> [cors](#jsonrpc-cors)  
+>> [hosts](#http-hosts)  
 >>
->> [server_threads](#jsonrpc-server-threads)  
+>> [cors](#http-cors)  
 >>
->> [processing_threads](#jsonrpc-processing-threads)  
+>> [server_threads](#http-server-threads)  
 >>
 > [websockets](#websockets-options)  
 >
@@ -430,6 +432,8 @@ You can use `$ ./aion --no-config` to start aion without config file.
 >>
 > [db](#database-options)  
 >
+>> [no_persistent_txqueue](#no-persistent-txqueue)  
+>>
 >> [disable_wal](#disable-wal)  
 >>
 >> [scale_verifiers](#scale-verifiers)  
@@ -613,17 +617,6 @@ $ aion db kill
 >[aion]
 >```
 
-#### no persistent txqueue  
-```
-$ aion --no-persistent-txqueue
-```
-Don't save pending local transactions to disk to be restored whenever the node restarts.  
->**config:**  
->```
->[aion]
->no_persistent_txqueue = false
->```
-
 #### chain  
 ```
 $ aion --chain=[CHAIN]
@@ -787,7 +780,7 @@ $ aion --password=[FILE]...
 ```
 * e.g.:`--password="/root/password" ` 
 
-Provide a file containing a password for unlocking an account. Leading and trailing whitespace is trimmed.  
+Provide a list of files containing passwords for unlocking accounts. Leading and trailing whitespace is trimmed.  
 **This argument can have multiple.**  
 *default: []*  
 >**config:**  
@@ -894,119 +887,15 @@ IP list whose connecting requests are to be rejected.
 >* e.g.:`ip_black_list = ["1.2.3.4","2.3.4.5"]` 
 
 
-### RPC Options  
+### Rpc Options  
 >**config:**  
 >```
 >[rpc]
 >```
 
-#### no jsonrpc  
+#### rpc processing threads  
 ```
-$ aion --no-jsonrpc
-```
-Disable the JSON-RPC API server.  
->**config:**  
->```
->[rpc]
->disable = false
->```
-
-#### jsonrpc port  
-```
-$ aion --jsonrpc-port=[PORT]
-```
-* e.g.:`--jsonrpc-port=8545 ` 
-
-Specify the port portion of the JSONRPC API server.  
-*default: 8545*  
->**config:**  
->```
->[rpc]
->port = 8545
->```
-
-#### jsonrpc interface  
-```
-$ aion --jsonrpc-interface=[IP]
-```
-* e.g.:`--jsonrpc-interface=local ` 
-
-Specify the hostname portion of the JSONRPC API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
-*default: "local"*  
->**config:**  
->```
->[rpc]
->interface = "local"
->```
-
-#### jsonrpc apis  
-```
-$ aion --jsonrpc-apis=[APIS]...
-```
-* e.g.:`--jsonrpc-apis=all ` 
-
-Specify the APIs available through the JSONRPC interface. APIS is a comma-delimited list of API name. Possible name are all, web3, eth, stratum, net, personal, rpc. You can also disable a specific API by putting '-' in the front: all,-personal.NOTE that rpc doesn’t support pubsub  
-**This argument can have multiple .**  
-*default: [
-    "all",
-    "-pubsub"
-]*  
->**config:**  
->```
->[rpc]
->apis = ["all", "-pubsub"]
->```
-
-#### jsonrpc hosts  
-```
-$ aion --jsonrpc-hosts=[HOSTS]...
-```
-* e.g.:`--jsonrpc-hosts=none ` 
-
-List of allowed Host header values. This option will validate the Host header sent by the browser, it is additional security against some attack vectors. Special options: "all", "none",.  
-**This argument can have multiple .**  
-*default: [
-    "none"
-]*  
->**config:**  
->```
->[rpc]
->hosts = ["none"]
->```
-
-#### jsonrpc cors  
-```
-$ aion --jsonrpc-cors=[URL]...
-```
-* e.g.:`--jsonrpc-cors=none ` 
-
-Specify CORS header for JSON-RPC API responses. Special options: "all", "none".  
-**This argument can have multiple .**  
-*default: [
-    "none"
-]*  
->**config:**  
->```
->[rpc]
->cors = ["none"]
->```
-
-#### jsonrpc server threads  
-```
-$ aion --jsonrpc-server-threads=[NUM]
-```
-
-Enables multiple threads handling incoming connections for HTTP JSON-RPC server.  
->**config:**  
->```
->[rpc]
->#server_threads = None
->```
->* e.g.:`server_threads = 3` 
-
-#### jsonrpc processing threads  
-```
-$ aion --jsonrpc--processing-threads=[NUM]
+$ aion --rpc--processing-threads=[NUM]
 ```
 
 Turn on additional processing threads for JSON-RPC servers (for all severs i.e for websocket and ipc). Setting this to a non-zero value allows parallel execution of cpu-heavy queries.  
@@ -1017,6 +906,116 @@ Turn on additional processing threads for JSON-RPC servers (for all severs i.e f
 >```
 >* e.g.:`processing_threads = 5` 
 
+
+### Http Options  
+>**config:**  
+>```
+>[http]
+>```
+
+#### no http  
+```
+$ aion --no-http
+```
+Disable the Http API server.  
+>**config:**  
+>```
+>[http]
+>disable = false
+>```
+
+#### http port  
+```
+$ aion --http-port=[PORT]
+```
+* e.g.:`--http-port=8545 ` 
+
+Specify the port portion of the HTTP API server.  
+*default: 8545*  
+>**config:**  
+>```
+>[http]
+>port = 8545
+>```
+
+#### http interface  
+```
+$ aion --http-interface=[IP]
+```
+* e.g.:`--http-interface=local ` 
+
+Specify the hostname portion of the HTTP API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
+*default: "local"*  
+>**config:**  
+>```
+>[http]
+>interface = "local"
+>```
+
+#### http apis  
+```
+$ aion --http-apis=[APIS]...
+```
+* e.g.:`--http-apis=all ` 
+
+Specify the APIs available through the HTTP interface. APIS is a comma-delimited list of API name. Possible name are all, web3, eth, stratum, net, personal, rpc. You can also disable a specific API by putting '-' in the front: all,-personal.NOTE that rpc doesn’t support pubsub  
+**This argument can have multiple .**  
+*default: [
+    "all",
+    "-pubsub"
+]*  
+>**config:**  
+>```
+>[http]
+>apis = ["all", "-pubsub"]
+>```
+
+#### http hosts  
+```
+$ aion --http-hosts=[HOSTS]...
+```
+* e.g.:`--http-hosts=none ` 
+
+List of allowed Host header values. This option will validate the Host header sent by the browser, it is additional security against some attack vectors. Special options: "all", "none",.  
+**This argument can have multiple .**  
+*default: [
+    "none"
+]*  
+>**config:**  
+>```
+>[http]
+>hosts = ["none"]
+>```
+
+#### http cors  
+```
+$ aion --http-cors=[URL]...
+```
+* e.g.:`--http-cors=none ` 
+
+Specify CORS header for HTTP JSON-RPC API responses. Special options: "all", "none".  
+**This argument can have multiple .**  
+*default: [
+    "none"
+]*  
+>**config:**  
+>```
+>[http]
+>cors = ["none"]
+>```
+
+#### http server threads  
+```
+$ aion --http-server-threads=[NUM]
+```
+
+Enables multiple threads handling incoming connections for HTTP JSON-RPC server.  
+>**config:**  
+>```
+>[http]
+>#server_threads = None
+>```
+>* e.g.:`server_threads = 3` 
 
 ### WebSockets Options  
 >**config:**  
@@ -1214,7 +1213,7 @@ $ aion --wallet-interface=[IP]
 ```
 * e.g.:`--wallet-interface=local ` 
 
-Specify the hostname portion of the Wallet API server, IP should be an interface's IP address, or "all" (all interfaces) or "local". "all" means 0.0.0.0 , "local" means 127.0.0.1 .  
+Specify the hostname portion of the Wallet API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
 *default: "local"*  
 >**config:**  
 >```
@@ -1365,11 +1364,7 @@ $ aion --reseal-on-txs=[SET]
 ```
 * e.g.:`--reseal-on-txs=own ` 
 
-Specify which transactions should force the node to reseal a block. SET is one of: 
-  1. none - never reseal on new transactions; 
-  2. own - reseal only on a new local transaction; 
-  3. ext - reseal only on a new external transaction; 
-  4. all - reseal on all new transactions.  
+Specify which transactions should force the node to reseal a block. SET is one of: none - never reseal on new transactions; own - reseal only on a new local transaction; ext - reseal only on a new external transaction; all - reseal on all new transactions.  
 *default: "own"*  
 >**config:**  
 >```
@@ -1425,10 +1420,7 @@ $ aion --relay-set=[SET]
 ```
 * e.g.:`--relay-set=cheap ` 
 
-Set of transactions to relay. SET may be: 
-  1. cheap - Relay any transacticon in the queue (this may include invalid transactions); 
-  2. strict - Relay only executed transactions (this guarantees we don't relay invalid transactions, but means we relay nothing if not mining); 
-  3. lenient - Same as strict when mining, and cheap when not.  
+Set of transactions to relay. SET may be: cheap - Relay any transacticon in the queue (this may include invalid transactions); strict - Relay only executed transactions (this guarantees we don't relay invalid transactions, but means we relay nothing if not mining); lenient - Same as strict when mining, and cheap when not.  
 *default: "cheap"*  
 >**config:**  
 >```
@@ -1484,10 +1476,7 @@ $ aion --tx-queue-strategy=[S]
 ```
 * e.g.:`--tx-queue-strategy=gas_price ` 
 
-Prioritization strategy used to order transactions in the queue. S may be: 
-  1. gas - Prioritize txs with low gas limit; 
-  2. gas_price - Prioritize txs with high gas price; 
-  3. gas_factor - Prioritize txs using gas price and gas limit ratio.  
+Prioritization strategy used to order transactions in the queue. S may be: gas - Prioritize txs with low gas limit; gas_price - Prioritize txs with high gas price; gas_factor - Prioritize txs using gas price and gas limit ratio.  
 *default: "gas_price"*  
 >**config:**  
 >```
@@ -1668,6 +1657,17 @@ Specify a custom extra-data for authored blocks, no more than 32 characters.
 >**config:**  
 >```
 >[db]
+>```
+
+#### no persistent txqueue  
+```
+$ aion --no-persistent-txqueue
+```
+Don't save pending local transactions to disk to be restored whenever the node restarts.  
+>**config:**  
+>```
+>[db]
+>no_persistent_txqueue = false
 >```
 
 #### disable wal  
@@ -1893,3 +1893,4 @@ Specify a filename into which logging should be appended.
 >#log_file = None
 >```
 >* e.g.:`log_file = "/root/logfile"` 
+
