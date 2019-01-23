@@ -1,5 +1,5 @@
 Use log targets to set the log level for some specified modules.  
-[Here is the usage.](https://github.com/aionnetwork/aionr/wiki/CMD-&-Config#log-targets)
+[Here is the usage.](../CMD-&-Config#log-targets)
 
 |**Targets**|**remark**|
 |-----------|----------|
