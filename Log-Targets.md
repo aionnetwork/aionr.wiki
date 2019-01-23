@@ -1,10 +1,10 @@
 Use log targets to set the log level for some specified modules.  
 [Here is the usage.](https://github.com/aionnetwork/aionr/wiki/CMD-&-Config#log-targets)
 
-|**Targets**|  
-|-----------|
-|account|  
-|account_bloom|  
+|**Targets**|**remark**|
+|-----------|----------|
+|account|
+|account_bloom|
 |block|
 |blockchain|
 |builtin|
@@ -17,7 +17,7 @@ Use log targets to set the log level for some specified modules.
 |estimate_gas|
 |executive|
 |export|
-|ext|
+|ext|core/externalities
 |fatdb|
 |import|
 |io|
@@ -29,11 +29,11 @@ Use log targets to set the log level for some specified modules.
 |overlay|
 |own_tx|
 |pb_api|
-|perf|
+|perf|trace-time
 |personal|
-|poa|
+|poa|submit seal
 |pubsub|
-|reorg|
+|reorg|block reorganization when branch becoming canon chain
 |revert|
 |rpc|
 |rpc_tx|
@@ -50,3 +50,4 @@ Use log targets to set the log level for some specified modules.
 |txqueue|
 |verification|
 |vm|
+|ws|
