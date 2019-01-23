@@ -1871,6 +1871,7 @@ $ aion --log-targets=[LOGGINGs]...
 * e.g.:`--log-targets=vm=trace,"sync=warn" ` 
 
 Specify the log target you want and specify it's log level. Must conform to the same format as RUST_LOG.eq 'own_tx=debug'.  
+[Targets Table](https://github.com/aionnetwork/aionr/wiki/Log-Targets)  
 **This argument can have multiple.**  
 *default: []*  
 >**config:**  
