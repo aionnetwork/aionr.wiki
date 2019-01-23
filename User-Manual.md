@@ -21,8 +21,7 @@
 # AION RUST KERNEL
 
 ## System Requirements:
-* Ubuntu 16.04 or a later version
-* macOS 10.12 or a later version is also supported, but not recommended.
+* Ubuntu 16.04 or 18.04
 
 ## Dependent Libraries:
 * g++, gcc
@@ -58,17 +57,6 @@ cd boost_1_65_1
 ./bootstrap.sh --libdir=/usr/lib/x86_64-linux-gnu/
 ./b2
 sudo ./b2 install
-```
-### For macOS
-Homebrew is required to install dependencies
-```bash
-# install Homebrew
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-# install dependencies
-brew install llvm@4 make cmake boost@1.60 zmq  
-# notes: the latest version boost provided by Homebrew is 1.60
-# add BOOST_ROOT to $HOME/.profile
-export BOOST_ROOT=/usr/local/opt/boost@1.60
 ```
 
 ## Kernel
@@ -115,7 +103,7 @@ Edit config.toml to meet your needs:
 ### JSON RPC Configuration
 Aion Rust support JSON RPC via HTTP, Websocket and IPC. 
 ```toml
-  [rpc]           # HTTP JSON RPC configures
+  [http]           # HTTP JSON RPC configures
   disable = false # Disable HTTP JSON RPC option
   port = 8545     # default port
   apis = ["all"]  # possible values: all, safe, web3, eth, stratum, net, personal, rpc
@@ -136,30 +124,33 @@ To find the complete configuration options, see [Aion Rust Configuration](./CMD-
 
 Aion Rust Kernel allows users to do simple accounts managements through CLI. Go the Kernel binary directory. *If you build the Kernel from the source code, please direct to `aion_rust/package/<User_Defined_Package_Name>`.*
 
-To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default.
+To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch Aion(R) in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network
+
 1. create account from CLI
 ```bash
-# In aion_rust package folder, enter
+# In aionr package folder, enter
 ./aion [options] account new
 
-# e.g  create an account in Mastery network
-./aion --config=mastery/mastery.toml account new
+# quick run script example to create a new account in Mastery network
+./mastery.sh account new
 ```
 2. import accounts from existing aion keystore files
 ```bash
-# In aion_rust package folder, enter
+# In aionr package folder, enter
 ./aion [options] account import <path/to/keystore/files>
 
-# e.g. import accounts from Mastery network into custom network
-./aion --config=custom/custom.toml account import $HOME/.aion/keys/mastery/*
+# quick run script example to import account in Mainnet network
+./mainnet.sh account new
 ```
 3. import account from private keys
 ```bash
-# In aion_rust package folder, enter
+# In aionr package folder, enter
 ./aion [options] account import-by-key <private key>
-# e.g. import a private key into Mainnet network with a custom chain
-./aion --chain=path/to/custom/genesis.json account import-by-key <private key>
+
+# quick run script example to import account from a private key into custom network
+./custom.sh account import-by-key <private key>
 ```
+
 For more accounts importing examples, check [Importing Accounts](./Importing-Accounts) wiki page.
 
 ## Launch Rust Kernel
@@ -189,6 +180,7 @@ In package directory, to run:
 ```bash
 ./aion [options]
 ```
+
 ### Launch Rust Kernel with a Specific Network
 Configuration file defines a network id, its boot node, and its chain(genesis block file):
 ```toml
@@ -197,7 +189,7 @@ chain = "path/to/genesis.json"  # If chain is undefined, Kernel uses the default
 
 [network]
 net_id = 32
-boot_nodes = []
+boot_nodes = [] # list of node_id
 ```
 
 Switching a configuration file changes the connecting network.
