@@ -2,7 +2,7 @@ Aion(Rust) Kernel, by default, only support local connection and does not allow 
 
 *Default Configuration:*
 ```toml
-[rpc]
+[http]
 interface = "local"
 hosts = ["none"]    #  equivalent to []
 cors = ["none"]     #  equivalent to []
