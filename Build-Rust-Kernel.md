@@ -2,10 +2,8 @@
 
 ## System Requirements and Dependencies:
 * Operating System
-	* Ubuntu 16.04 or a later version
-	* macOS 10.12 or a later version. *MacOS is only supported for DApp developmemt; there is no garauntee of its performance as an Aion Node.*
-
-
+	* Ubuntu 16.04 or Ubuntu 18.04
+	
 * Dependent tools and libraries
   + Ubuntu
 ```bash
@@ -27,18 +25,6 @@
 	# Rust 1.28.0
 	curl https://sh.rustup.rs -sSf | sh -s -- --default-toolchain 1.28.0 --default-host x86_64-unknown-linux-gnu
   	source $HOME/.cargo/env
-```
-*  + macOS
-```bash
-	# install Homebrew
-	/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-	# install dependencies
-	brew install llvm@4 make cmake boost@1.60 zmq pkg-config
-	export BOOST_ROOT=/usr/local/opt/boost@1.60
-	# install Rust 1.28.0
-	curl https://sh.rustup.rs -sSf | sh -s -- --default-toolchain 1.28.0
-	source $HOME/.cargo/env
 ```
 
 *  - protobuf(Optional)
