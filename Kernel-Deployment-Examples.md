@@ -65,3 +65,24 @@ user@xxx:kernel/binary/dir:$ ./aion --chain=path/to/<custom_genesis>.json
 
 The data of the chains will be stored in the folder named after "dataDir" field in its genesis file.
 
+## Execution with self-defined Base Directory
+If you want to use a self-defined base directory other than `$HOME/.aion`, edit configuration:
+```toml
+[aion]
+base_path = "${HOME}/newBase"
+```
+*OR* launch the binary or quick run scripts with `-d` or `--base-path`
+```bash
+./mastery.sh -d=$HOME/newBase
+```
+Check out the new base path on the top of Kernel logs.
+
+Sample Logs with launching Mastery with self-defined base directory:
+```bash
+$ ./mastery.sh -d=$HOME/newBase
+> 2019-01-23 11:11:16 Config path /path/to/package/aionr-0.1.0/mastery/mastery.toml
+> 2019-01-23 11:11:16 Genesis spec path /path/to/package/aionr-0.1.0/mastery/mastery.json
+> 2019-01-23 11:11:16 Keys path /home/user/newData/keys/mastery
+> 2019-01-23 11:11:16 DB path /home/user/newData/chains/mastery/db/f8ae64b686ab2cc6
+
+```
