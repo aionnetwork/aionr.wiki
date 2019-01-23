@@ -1,4 +1,4 @@
-After setup the system environment, you can get Aion Rust Kernel binary package from [Release Page](../release), including:
+After setup the system environment, you can get Aion Rust Kernel binary package from [Release Page](../releases), including:
 * an executable binary file: aion
 * 3 folders that contains configuration and genesis block file for Mainnet, Mastery and custom(solo) network
 * 3 quick run shell scripts for Mainnet, Mastery and custom(solo) network
