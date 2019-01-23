@@ -9,6 +9,7 @@
 - [Wallet](https://github.com/aionnetwork/Desktop-Wallet)
 - [Genesis Block](./Genesis-(Spec))
 - [Configuration File and Command Line Interface](./CMD-&-Config)
+- [Log Targets Table](./Log-Targets)
 - [Aion Seed Nodes](https://github.com/aionnetwork/aion/wiki/Aion-Seed-nodes)
 
 **DApp Developers**
