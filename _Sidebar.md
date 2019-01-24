@@ -19,7 +19,7 @@
 **Tutorials**
 - [Importing Accounts](./Importing-Accounts)
 - [Kernel Deployment Examples](./Kernel-Deployment-Examples)
-- [Reverting to Previous Blocks](./Reverting-to-Previous-Blocks)
+- [Database and Block Operations](./Database-and-Block-Operations)
 - [Enabling Secure connection for Wallet APIs](./Enabling-Secure-connection-for-Wallet-APIs)
 - [Configurations for Developing tools and DApp Testing](./Configurations-for-DApp-Testing)
 - [Read and Configure AionR Logs](./Read-and-Configure-AionR-Logs)
