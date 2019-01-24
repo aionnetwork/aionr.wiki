@@ -1,7 +1,3 @@
----
-title: Rust Kernel vs Java Kernel
----
-
 # Rust Kernel vs Java Kernel
 
 The major differences between the two kernel architectures.
