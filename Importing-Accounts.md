@@ -1,7 +1,7 @@
-Aion Rust Kernel can import accounts from previous binaries, Aion(Java) Kernel, and private keys.
+AionR Kernel can import accounts from previous binaries, Aion(Java) Kernel, and private keys.
 
-### Import from previous Aion Rust binary
-If a new Aion Rust Kernel binary is coming out, 
+### Import from previous AionR binary
+If a new AionR Kernel binary is coming out, 
 - you can simply replace the old binary file with the new binary and launch it with the old config.toml file. Any data from the old binary, including chains(databases), keys(accounts) and caches, will be accessible for new binary. 
 
 **OR**
@@ -17,12 +17,12 @@ and import old accounts using CLI:
 ```
 
 ### Import account from Aion(Java) Kernel 
-If you use Aion(Java) Kernel and want to import its keystore files into Rust Kernel, go to Rust Kernel directory and enter:
+If you use Aion(Java) Kernel and want to import its keystore files into AionR Kernel, go to AionR Kernel directory and enter:
 ```./aion account import <path/to/aion/keystore/files>```
 And you can find imported keystore files in `$BASE/keys/<chain_name>`
 
 ### Import from private keys
-To import private keys into Rust Kernel, go to Rust Kernel directory and enter:
+To import private keys into AionR Kernel, go to AionR Kernel directory and enter:
 
 ```bash
 ./aion account import-by-key <private key>
