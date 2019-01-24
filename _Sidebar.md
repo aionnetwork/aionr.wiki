@@ -14,7 +14,7 @@
 
 **DApp Developers**
 - [Pre-compiled Contracts](./Pre-compiled-Contracts)
-- [Switch from Aion Kernel to Rust Aion Kernel](./Switch-from-Aion-Kernel-to-Rust-Aion-Kernel)
+- [Switch from Aion Kernel to AionR Kernel](./Switch-from-Aion-Kernel-to-AionR-Kernel)
 
 **Tutorials**
 - [Importing Accounts](./Importing-Accounts)
