@@ -15,7 +15,7 @@ For default setting, Kernel prints logs in the format like:
 # |--- timestamp ---| |----------------- Log Message ---------------------|
 ``` 
 
-If the log level is lower than info, Kernel will print logs in the format like:
+If the log level is lower than *info*, Kernel will print logs in the format like:
 ```bash
 > 2019-01-23 12:55:08 tokio-runtime-worker-2  INFO    sync      line:142     Best block number: 0, hash: 0989…a94f
 # |--- timestamp ---| |---- thread_name ---| |level| |target| |log_location| |------------ log_message ------------|
