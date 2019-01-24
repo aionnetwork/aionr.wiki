@@ -25,3 +25,4 @@ This wiki also contains documentation on:
 * [Build AionR Kernel](./Build-Rust-Kernel) - the steps to build AionR from Source code
 * [Genesis Block](./Genesis-(Spec)) - the gensis block field specifications
 * [Command Line Interface & Configuration](./CMD-&-Config) - CLI and configuration file document
+* *Tutorials* - Check out the Tutorials section on the right. They can help you get familiar with AionR.
