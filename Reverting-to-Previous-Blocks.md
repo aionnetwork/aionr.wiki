@@ -1,4 +1,4 @@
-Aion Rust Kernel allows users to revert database to a curtain block number. This functionality is meant for removing from the database all blocks greater than the one given as parameter. **The revert feature makes permanent changes to the database. If you are unsure about using it, back-up the database first.**
+AionR Kernel allows users to revert database to a certain block number. This functionality is meant for removing from the database all blocks greater than the one given as parameter. **The revert feature makes permanent changes to the database. If you are unsure about using it, back-up the database first.**
 
 ```bash
 $ ./aion [--chain=<config/path/of/chain>.toml] revert --to=10
@@ -34,3 +34,4 @@ $ ./mainnet.sh revert --to=10
 > 2019-01-23 10:40:02 #1000
 > 2019-01-23 10:40:02 Revert BlockChain to #10 completed in 1255 ms
 ```
+**CAUTION**: Pressing `ctrl+c` during the reverting process will damage the database and the database cannot be recovered. Please backup the database before reverting.
