@@ -34,7 +34,7 @@
 Download source code from [Release page](../releases) or clone the repository:``` git clone http://github.com/aionnetwork/aionr.git ```
 
 ## Build Kernel
-In aion_rust directory, run:
+In `aionr` directory, run:
 ```./scripts/package.sh <Users_Defined_Package_Name>``` to compile code, package the executable binary, settings and quick run scripts into `aionr/package/<Users_Defined_Package_Name>` directory, and compress the directory into `<Users_Defined_Package_Name>.tar.gz` archive.
 
 The new package should in the directory structure like below:
@@ -59,8 +59,8 @@ package/
     └── mastery.sh                # mastery network quick launch script
 ```
 
-## Launch Rust Kernel
-Go to `package/<Users_Defined_Package_Name>`, and go to [User Manual](./User-Manual#launch-rust-kernel).
+## Launch AionR Kernel
+Go to `package/<Users_Defined_Package_Name>`, and go to [User Manual](./User-Manual#launch-aionr-kernel).
 
 ## Configuration and Genesis File Locations
 The configuration and genesis files are generated under each network folder in `aionr/package/<Users_Defined_Package_Name>`.
