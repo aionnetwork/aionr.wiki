@@ -6,19 +6,19 @@
   * [Peer Connection](#peer-connection)
   * [JSON RPC Configuration](#json-rpc-configuration)
 * [Accounts](#accounts)
-* [Launch Rust Kernel](#launch-rust-kernel)
-  * [Launch Rust Kernel with a Specific Network](#launch-rust-kernel-with-a-specific-network)
-  * [Launch Rust Kernel with a Specific Chain](#launch-rust-kernel-with-a-specific-chain)
+* [Launch AionR Kernel](#launch-aionr-kernel)
+  * [Launch AionR Kernel with a Specific Network](#launch-aionr-kernel-with-a-specific-network)
+  * [Launch AionR Kernel with a Specific Chain](#launch-aionr-kernel-with-a-specific-chain)
 * [Mining](#mining)
-  * [Miner for Rust Kernel](#miner-for-rust-kernel)
+  * [Miner for AionR Kernel](#miner-for-aionr-kernel)
   * [Mining Pool](#mining-pool)
-* [Use Aion Rust](#use-aion-rust)
+* [Use AionR](#use-aionr)
   * [JSON RPC APIs](#json-rpc-apis)
   * [Web3](#web3)
   * [Desktop Wallet](#desktop-wallet)
 * [External Sources](#external-sources)
 
-# AION RUST KERNEL
+# AionR KERNEL
 
 ## System Requirements:
 * Ubuntu 16.04 or 18.04
@@ -44,7 +44,7 @@ Install dependencies:
 sudo apt update
 sudo apt install g++ gcc libzmq3-dev libjsoncpp-dev python-dev libudev-dev llvm-4.0-dev
 
-# Ubuntu 16.04 repository only have libboost-1.58 while Aion Rust Kernel requires libboost-1.65.0.
+# Ubuntu 16.04 repository only have libboost-1.58 while AionR Kernel requires libboost-1.65
 # To build the correct version libboost in the system, run the following command:
 sudo apt install wget lbzip2 cmake
 
@@ -80,14 +80,14 @@ To relocate the base directory, edit config.toml:
 ```
 
 ### Peer Connection
-The default config will auto assign a peer ID on the first boot, and will continue to use that ID afterwards. If you want to generate a custom ID, you can manually enter a valid peer ID into the config file. Peer ID can be changed any point.
+The default config will auto assign a peer ID on the first boot and will continue to use that ID afterward. If you want to generate a custom ID, you can manually enter a valid peer ID into the config file. Peer ID can be changed at any point.
 
 Edit config.toml to meet your needs:
 ```toml
   [network]
 # if local_node = "p2p://00000000-0000-0000-0000-000000000000@0.0.0.0:30303"
-# kernel will generate a random peer ID. If you can change it to a valid peer ID at anytime.
-# - IP: the public ip address
+# kernel will generate a random peer ID. If you can change it to a valid peer ID at any time.
+# - IP: the public IP address
 # - PORT: the port where other nodes listen on
   local_node = "p2p://PeerID@IP:PORT"
 
@@ -98,10 +98,10 @@ Edit config.toml to meet your needs:
 # ip_black_list list the suspicious ip addresses
   ip_black_list = []
 ```
-**Notes:** If you just want start a single node without connecting any other node, leave `boot_nodes` field to an empty array.
+**Notes:** If you just want to start a single node without connecting any other node, leave `boot_nodes` field to an empty array.
 
 ### JSON RPC Configuration
-Aion Rust support JSON RPC via HTTP, Websocket and IPC. 
+AionR supports JSON RPC via HTTP, WebSocket, and IPC. 
 ```toml
   [http]           # HTTP JSON RPC configures
   disable = false # Disable HTTP JSON RPC option
@@ -118,15 +118,15 @@ Aion Rust support JSON RPC via HTTP, Websocket and IPC.
   path = "$BASE/jsonrpc.ipc" # default ipc file 
   apis = ["all"]  # possible values: all, safe, web3, eth, stratum, net, personal, rpc, pubsub
 ```
-To find the complete configuration options, see [Aion Rust Configuration](./CMD-&-Config).
+To find the complete configuration options, see [AionR Configuration](./CMD-&-Config).
 
 ## Accounts:
 
-Aion Rust Kernel allows users to do simple accounts managements through CLI. Go the Kernel binary directory. *If you build the Kernel from the source code, please direct to `aion_rust/package/<User_Defined_Package_Name>`.*
+AionR Kernel allows users to do simple accounts managements through CLI. Go the Kernel binary directory. *If you build the Kernel from the source code, please direct to `aionr/package/<User_Defined_Package_Name>`.*
 
-To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch Aion(R) in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network
+To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch AionR in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network
 
-1. create account from CLI
+1. create an account from CLI
 ```bash
 # In aionr package folder, enter
 ./aion [options] account new
@@ -147,13 +147,13 @@ To manage a specific network or a specific chain, use `--config` or `--chain` op
 # In aionr package folder, enter
 ./aion [options] account import-by-key <private key>
 
-# quick run script example to import account from a private key into custom network
+# quick run script example to import account from a private key into the custom network
 ./custom.sh account import-by-key <private key>
 ```
 
 For more accounts importing examples, check [Importing Accounts](./Importing-Accounts) wiki page.
 
-## Launch Rust Kernel
+## Launch AionR Kernel
 
 The binary package contains:
 ```bash
@@ -181,11 +181,11 @@ In package directory, to run:
 ./aion [options]
 ```
 
-### Launch Rust Kernel with a Specific Network
-Configuration file defines a network id, its boot node, and its chain(genesis block file):
+### Launch AionR Kernel with a Specific Network
+The configuration file defines a network id, its boot node, and its chain(genesis block file):
 ```toml
 [aion]
-chain = "path/to/genesis.json"  # If chain is undefined, Kernel uses the default (mainnet) genesis file instead.
+chain = "path/to/genesis.json"  # If "chain" is undefined, Kernel uses the default (mainnet) genesis file instead.
 
 [network]
 net_id = 32
@@ -193,21 +193,21 @@ boot_nodes = [] # list of node_id
 ```
 
 Switching a configuration file changes the connecting network.
-* To launch Rust Kernel for Mainnet:
+* To launch AionR Kernel for Mainnet:
   * `./aion` launches with default settings and will create config.toml in $BASE(`$HOME/.aion`) directory if no config.toml exists. 
   * **OR** use the quick run script: `./mainnet.sh` 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=mainnet/mainnet.toml`
 
-* To launch Rust Kernel for Mastery:
+* To launch AionR Kernel for Mastery:
   * Use the quick run script: `./mastery.sh` 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=mastery/mastery.toml`
 
-* To launch Rust Kernel for a customed network:
+* To launch AionR Kernel for a customed network:
   * Use the quick run script: `./custom.sh` 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=custom/custom.toml`
 
 
-### Launch Rust Kernel with a Specific Chain
+### Launch AionR Kernel with a Specific Chain
 A chain file defines the [genesis block](./Genesis-(Spec)) of each chain. It also defines the data directory name:
 ```json
 "dataDir": "yourDirName"
@@ -230,19 +230,19 @@ To switch a chain on Kernel Launching:
 `--chain` option overwrites the `chain` field in config.toml.
 **Notes:** *`--config`, `--chain` and `chain` field in the configuration file take the absolute path and the relative path from the directory you launching the Kernel.*
 
-To check all options of Rust Kernel, run ` ./aion -h `, or visit [Aion Rust Kernel Command Line Interface](./CMD-&-Config). **The quick run scripts of each network also support CLIs.**
+To check all options of Rust Kernel, run ` ./aion -h `, or visit [AionR Command Line Interface](./CMD-&-Config). **The quick run scripts of each network also support CLIs.**
 
 *Notes:Command line options will overwrite the fields in the configuration.*
 
 More Examples:[Kernel Deployment Examples](./Kernel-Deployment-Examples)
 
 ## Mining
-Unlike [Java Kernel](https://github.com/aionnetwork/aion), Aion(Rust) Kernel do not have an internal miner. In order to allow miners/mining pool connections, Rust Kernel requests an author by launching Kernel with `--author=<an aion account where the rewards go>`, Or add author under cofiguration mining section:
+Unlike [Java Kernel](https://github.com/aionnetwork/aion), AionR Kernel do not have an internal miner. In order to allow miners/mining pool connections, AionR Kernel requests an author by launching Kernel with `--author=<an aion account where the rewards go>`, Or add author under cofiguration mining section:
 ```toml
 [mining]
 author = "an aion account where the rewards go"
 ```
-Aion(Rust) Kernel only reseals the local transactions by default. To seal the transactions from other nodes, edit configuration:
+AionR Kernel only reseals the local transactions by default. To seal the transactions from other nodes, edit configuration:
 ```toml
 [mining]
 reseal_on_txs = "all"   #reseal all the transactions from both the local node and the external nodes
@@ -251,15 +251,15 @@ reseal_on_txs = "ext"   #reseal only the transactions from the external nodes
 ```
 check all `reseal_on_txs` options in [CMD-&-Config](./CMD-&-Config#reseal-on-txs).
 
-### Miner for Rust Kernel
-External Miner for Rust Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for Rust Kernel is 8008. You can edit it in Configuration:
+### Miner for AionR Kernel
+External Miner for AionR Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for AionR Kernel is 8008. You can edit it in Configuration:
 ```toml
 [stratum]
 port = 8008
 ```
 Rust compatible Miner launch options:
 ```
-# Aion Reference Miner
+# AionR Reference Miner
 Options:
   -h [ --help ]                   Print help messages
   -l [ --location ] arg           Stratum server:port
@@ -291,17 +291,17 @@ apis = ["stratum"]
 ```
 Checkout our [Aion doc pages](https://docs.aion.network/docs/mining-pools) to see the mining pools we supports.
 
-## Use Aion Rust
+## Use AionR
 
 ### JSON RPC APIs
 
-Rust Kernel supports eth_*, web3_*, net_*,and personal_* APIs in [Aion Kernel(Java)](https://github.com/aionnetwork/aion). Besides these, Rust Kernel also supports pub_sub methods through websocket and ipc. 
+AionR Kernel supports eth_*, web3_*, net_*,and personal_* APIs in [Aion Kernel(Java)](https://github.com/aionnetwork/aion). Besides these, Rust Kernel also supports pub_sub methods through websocket and ipc. 
 
 ### Web3
-Aion Rust Kernel is compatible with [Aion Web3](aionnetwork/aion-web3).
+AionR is compatible with [Aion Web3](aionnetwork/aion-web3).
 
 ### Desktop Wallet
-Aion Rust also supports [Aion Desktop Wallet](https://github.com/aionnetwork/Desktop-Wallet). To open the port 8547 for Aion Wallet,
+AionR also supports [Aion Desktop Wallet](https://github.com/aionnetwork/Desktop-Wallet). To open the port 8547 for Aion Wallet,
 * Start Kernel with ``` --enable-wallet ``` option
 * Or edit configuration file
  ```toml
