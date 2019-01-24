@@ -958,7 +958,7 @@ $ aion --http-apis=[APIS]...
 ```
 * e.g.:`--http-apis=all ` 
 
-Specify the APIs available through the HTTP interface. APIS is a comma-delimited list of API name. Possible name are all, web3, eth, stratum, net, personal, rpc. You can also disable a specific API by putting '-' in the front: all,-personal.NOTE that rpc doesn’t support pubsub  
+Specify the APIs available through the HTTP interface. APIS is a comma-delimited list of API name. Possible name are all, web3, eth, stratum, net, personal, rpc. You can also disable a specific API by putting '-' in the front: all,-personal.NOTE that HTTP doesn’t support pubsub  
 **This argument can have multiple .**  
 *default: [
     "all",
