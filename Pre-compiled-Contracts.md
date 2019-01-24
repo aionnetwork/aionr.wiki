@@ -1,4 +1,4 @@
-Rust Kernel v0.1.0 is compatible with Aion (Java) Kernel v0.3.2, supporting the pre-compiled contracts listed in [Precompiled contract details](https://github.com/aionnetwork/aion/wiki/Precompiled-contract-details).
+AionR v0.1.0 and its later versions are compatible with Aion (Java) Kernel v0.3.2, supporting the pre-compiled contracts listed in [Precompiled contract details](https://github.com/aionnetwork/aion/wiki/Precompiled-contract-details).
 
 ## Run Pre-Compiled Contract in Custom Network
 Aion starts to support pre-compiled contract after 1920000 blocks in Mainnet and 1132000 blocks in Mastery. In order to support pre-compiled contracts from the first block, make sure the pre-compiled contracts activate at 0 block in the genesis block file.
