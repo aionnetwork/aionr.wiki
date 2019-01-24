@@ -6,13 +6,13 @@
 
 ## RPC APIs and Providers
 ### APIs
-Rust Aion Kernel supports all the APIs Aion Kernel provided. [JSON-RPC APIs Rust vs Java](./JSON-RPC-APIs-Rust-Kernel-vs-Java-Kernel) page provides more details.
+AionR Kernel supports all the APIs Aion Kernel provided. [JSON-RPC APIs Rust vs Java](./JSON-RPC-APIs-Rust-Kernel-vs-Java-Kernel) page provides more details.
 
 ### Providers
-Rust Aion Kernel and Aion Kernel both opens port 8545(default) for HTTP request. Rust Aion Kernel opens port 8546 for WebSocket and $BASE/jsonrpc.ipc for IPC connections.
+AionR Kernel and Aion Kernel both opens port 8545(default) for HTTP request. Rust Aion Kernel opens port 8546 for WebSocket and $BASE/jsonrpc.ipc for IPC connections.
 
 ## Web3
-Rust Aion Kernel is compatible with [Aion-Web3](https://github.com/aionnetwork/aion_web3)
+AionR Kernel is compatible with [Aion-Web3](https://github.com/aionnetwork/aion_web3)
 
 ## Genesis File
 See [Genesis Spec](./Genesis-(Spec)) wiki page.
@@ -37,7 +37,7 @@ To get mining rewards, an author need to add into config.toml file.
 [mining]
 author = "an aion account where the rewards go"
 ```
-Rust Kernel does not contain an internal miner. External Miner for Rust Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for Rust Kernel is 8008.
+AionR Kernel does not contain any internal miner. External Miner for AionR Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for AionR Kernel is 8008.
 ```bash
 ./aionminer -l <IP>:<PORT> -t <cpu threads>
 ```
