@@ -1,5 +1,7 @@
 AionR logs help you debug issues. This wiki page explains:
 * [How to Read Log](#how-to-read-log)
+  * [Log Format](#log-format)
+  * [Log Header Info](#log-header-info)
 * [Configure AionR Logs](#configure-aionr-logs)
   * [Write Log to a File](#write-log-to-a-file)
   * [Edit Log Level](#edit-log-level)
@@ -19,7 +21,7 @@ If the log level is lower than info, Kernel will print logs in the format like:
 # |--- timestamp ---| |---- thread_name ---| |level| |target| |log_location| |------------ log_message ------------|
 ```
 
-### Log Header
+### Log Header Info
 When AionR launches, it prints a list of info:
 ![Log Header](https://github.com/chaion/resource-images/blob/master/FullExplainKernelLogHead.svg)
 
