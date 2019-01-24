@@ -1,4 +1,4 @@
-Aion(Rust) Kernel, by default, only support local connection and does not allow any tool or website to connect to the Kernel.
+AionR Kernel, by default, only support local connection and does not allow any tool or website to connect to the Kernel.
 
 *Default Configuration:*
 ```toml
@@ -26,7 +26,7 @@ In order to let DApps and other tools connect to the Kernel remotely, edit confi
 * `interface = "0.0.0.0"` allows all the connections.
 
 ## Enable Connections from Other Hosts and Tools
-In order to let other web hosts to communicate with Kernel, you need to add the host name into the `hosts` field in `[rpc]` and `[websockets]` section; if you want to grant permission for all websites, let `hosts = ["all"]`.
+In order to let other web hosts communicate with AionR Kernel, you need to add the hostname into the `hosts` field in `[rpc]` and `[websockets]` section; if you want to grant permission for all websites, let `hosts = ["all"]`.
 
 Kernel, by default, enabled Cross-Origin Resource Sharing. To make sure other developing tools or extension tools connect to Kernel, edit configuration `cors` field in `[rpc]` section or `origins` field in `[websockets]`:
 * `cors = ["none"]` and `origins = ["none"]` does NOT allow any origin;
