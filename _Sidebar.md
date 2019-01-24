@@ -22,3 +22,4 @@
 - [Reverting to Previous Blocks](./Reverting-to-Previous-Blocks)
 - [Enabling Secure connection for Wallet APIs](./Enabling-Secure-connection-for-Wallet-APIs)
 - [Configurations for Developing tools and DApp Testing](./Configurations-for-DApp-Testing)
+- [Read and Configure AionR Logs](./Read-and-Configure-AionR-Logs)
