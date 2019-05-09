@@ -140,7 +140,7 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [chain](#chain)  
 │   ├─ [keys_path](#keys-path)  
 │   ├─ [base_path](#base-path)  
-│   └─[db_path](#db-path)  
+│   └─ [db_path](#db-path)  
 ├─ [account](#account-options)  
 │   ├─ [fast_unlock](#fast-unlock)  
 │   ├─ [keys_iterations](#keys-iterations)  
@@ -244,126 +244,91 @@ $ aion daemon
 $ aion daemon <PID-FILE>
 ```
 
-Path to the pid file  
-**This argument must be included when running this subcommand.**  
+> **PID-FILE**: Path to the pid file  
+> **This argument must be included when running this subcommand.**  
+
 ### account  
-Manage accounts
+Account management operations
 ```
 $ aion account
 ```
+
 #### account new  
 Create a new account
 ```
 $ aion account new
 ```
+
 #### account list  
 List existing accounts
 ```
 $ aion account list
 ```
-#### account import  
-Import account
-```
-$ aion account import
-```
-##### account import path  
-```
-$ aion account import <PATH>...
-```
 
-Path to the accounts  
-**This argument must be included when running this subcommand.**  
-**This argument can have multiple.**  
+#### account import  
+Import account keystore files
+```
+$ aion account import <PATH>
+```
+> *PATH*: Path to the accounts  
+> **This argument must be included when running this subcommand.**  
+> **This argument can have multiple.**  
+
 #### account import by key  
 Import account by private key
 ```
-$ aion account import-by-key
-```
-##### account private key  
-```
 $ aion account import-by-key <key>
 ```
+> **key**: the private key
+> **This argument must be included when running this subcommand.**  
 
-account private key  
-**This argument must be included when running this subcommand.**  
 #### account export to key  
 Export account to private key
-```
-$ aion account export-to-key
-```
-##### account address  
 ```
 $ aion account export-to-key <address>
 ```
 
-account address  
-**This argument must be included when running this subcommand.**  
+> **address**: account address  
+> **This argument must be included when running this subcommand.**  
+
 ### import  
 Import blockchain
 ```
-$ aion import
+$ aion import [--format=[FORMAT]] <FILE>
 ```
-#### import format  
-```
-$ aion import --format=[FORMAT]
-```
-* e.g.:`--format=hex ` 
+> **--format**: (optional)define the input format. e.g.:`--format=hex ` 
+>> Import in a given format. FORMAT must be either 'hex' or 'binary'. (default: auto)   
 
-Import in a given format. FORMAT must be either 'hex' or 'binary'. (default: auto)  
-#### import file  
-```
-$ aion import <FILE>
-```
+> **FILE**: Path to the file to import from  
+> **This argument must be included when running this subcommand.**  
 
-Path to the file to import from  
-**This argument must be included when running this subcommand.**  
 ### export  
 Export blockchain
-```
-$ aion export
-```
-#### export blocks format  
-```
-$ aion export --format=[FORMAT]
-```
-* e.g.:`--format=hex ` 
 
-Export in a given format. FORMAT must be either 'hex' or 'binary'. (default: binary)  
-#### export blocks from  
 ```
-$ aion export --from=[BLOCK]
+$ aion export [--format=[FORMAT]|--from=[BLOCK]|--to=[BLOCK]] <FILE>
 ```
-* e.g.:`--from=1 ` 
+> **--format**: (optional)define the output format. e.g.:`--format=hex ` 
+>> Export in a given format. FORMAT must be either 'hex' or 'binary'. (default: binary)  
 
-Export from block BLOCK, which may be an index or hash.  
-*default: "1"*  
-#### export blocks to  
-```
-$ aion export --to=[BLOCK]
-```
-* e.g.:`--to=latest ` 
+> **--from**: (optional)define from block number or hash. e.g.:`--from=1 ` 
+>> *default: "1"*  
 
-Export to (including) block BLOCK, which may be an index, hash or latest.  
-*default: "latest"*  
-#### export blocks file  
-```
-$ aion export [FILE]
-```
+> **--to**: (optional)define to block number, hash or tag. e.g.:`--to=latest ` 
+>> Export to (including) block BLOCK, which may be an index, hash or latest.  
+>> *default: "latest"*  
 
-Path to the exported file  
+> **FILE**: Path to the exported file  
+
 ### revert  
 Revert blockchain
-```
-$ aion revert
-```
-#### revert blocks to  
+
 ```
 $ aion revert --to=[BLOCK]
 ```
-* e.g.:`--to=0 ` 
+> **--to**: Revert Database to (including) block BLOCK, which may be an index, hash. e.g.:`--to=0 ` 
+>>*default: "0"*  
 
-Revert Database to (including) block BLOCK, which may be an index, hash.  
-*default: "0"*  
 ### db  
 Manage the database representing the state of the blockchain on this system
 ```
