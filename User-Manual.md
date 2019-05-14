@@ -1,5 +1,6 @@
 * [System Requirements](#system-requirements)
 * [Dependent Libraries](#dependent-libraries)
+* [Environment Variables Setup :new:](#environment-variables-setupnew)
 * [Kernel](#kernel)
 * [Configures](#configures)
   * [Data Location](#data-location)
@@ -24,6 +25,8 @@
 * Ubuntu 16.04 or 18.04
 
 ## Dependent Libraries:
+* JDK 11 or higher :new:
+  * [jdk-11.0.1.tar.zip](https://download.java.net/java/GA/jdk11/13/GPL/openjdk-11.0.1_linux-x64_bin.tar.gz)
 * g++, gcc
 * libboost-all-dev: version 1.65.0
 * libzmq3-dev
@@ -57,6 +60,15 @@ cd boost_1_65_1
 ./bootstrap.sh --libdir=/usr/lib/x86_64-linux-gnu/
 ./b2
 sudo ./b2 install
+```
+
+## Environment Variables Setup:new:
+AionR kernel requires `JAVA_HOME`, `LIBRARY_PATH`, `LD_LIBRARY_PATH` environment paths.
+```bash
+export JAVA_HOME=<JAVA_DIRECTORY>
+export LIBRARY_PATH=$JAVA_HOME/lib/server
+export LD_LIBRARY_PATH=$LIBRARY_PATH:/usr/local/lib
+export PATH=$PATH:$JAVA_HOME/bin
 ```
 
 ## Kernel
@@ -158,7 +170,7 @@ For more accounts importing examples, check [Importing Accounts](./Importing-Acc
 The binary package contains:
 ```bash
 <package directory>/
-  ├── aion                      # the executable binary 
+  ├── aion                      # the executable binary
 
   ├── custom                    # custom(solo) network setting directory
   │   ├── custom.json           # custom(solo) network genesis block file
@@ -173,7 +185,9 @@ The binary package contains:
   ├── mastery                   # mastery network setting directory
   │   ├── mastery.json          # mastery network genesis block file
   │   └── mastery.toml          # mastery network configuration
-  └── mastery.sh                # mastery network quick launch script
+  ├── mastery.sh                # mastery network quick launch script
+  
+  └── libs                      # dependencies
 ```
 
 In package directory, to run:
