@@ -3,7 +3,7 @@
 - [User Manual](./User-Manual)
 
 **Kernel Configuration**
-- [Build AionR Kernel](./Build-Rust-Kernel)
+- [Build AionR Kernel](.//Build-AionR-Kernel-(AVM))
 - [JSON-RPC APIs Doc](./JSON-RPC-APIs-Spec)
 - [JSON-RPC APIs Rust vs Java](./JSON-RPC-APIs-Rust-Kernel-vs-Java-Kernel)
 - [Wallet](https://github.com/aionnetwork/Desktop-Wallet)
