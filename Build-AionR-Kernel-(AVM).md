@@ -35,14 +35,16 @@
 ```
 * System Environment:new:
   * Set up `JAVA_HOME`
+  * Set up `ANT_HOME`
   * Set up `LIBRARY_PATH`
   * Set up  `LD_LIBRARY_PATH`
   * Update `PATH`
   
  ```bash
  export JAVA_HOME=<jdk_directory_location>
+ export ANT_HOME=<ant_directory_location>
  export LIBRARY_PATH=$JAVA_HOME/lib/server
- export PATH=$PATH:$JAVA_HOME/bin
+ export PATH=$PATH:$JAVA_HOME/bin:$ANT_HOME/bin
  export LD_LIBRARY_PATH=$LIBRARY_PATH:/usr/local/lib
  ```
 
