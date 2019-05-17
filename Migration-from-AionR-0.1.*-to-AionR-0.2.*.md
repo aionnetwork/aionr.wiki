@@ -1,4 +1,3 @@
-There are two major changes: AVM Integration and Seed Nodes updates.
 # AVM Integration
 Since AVM is built from Java. AionR 0.2.0 now requires new dependencies:
 * [JDK 11](https://download.java.net/java/GA/jdk11/13/GPL/openjdk-11.0.1_linux-x64_bin.tar.gz) or Higher
@@ -19,4 +18,36 @@ boot_nodes = [
 	"p2p://c36d4208-fe4b-41fa-989b-c7eeafdffe72@35.208.215.219:30303" 
 ]
 
+```
+# Fork Number
+Aion network is going to fork at #3346000 on Mainnet and #2393000 on Mastery.
+
+In AionR genesis file, new property `params.monetaryPolicyUpdate` is added. Check `<executive_directory>/<network>/<network>.json`:
+* mainnet/mainnet.json
+ ```json
+ {
+ ...
+ 	"params": {
+		"gasLimitBoundDivisor": "0x0400",
+		"registrar" : "0xe3389675d0338462dC76C6f9A3e432550c36A142000000000000000000000000",
+		"maximumExtraDataSize": "0x20",
+		"minGasLimit": "0x100590",
+		"monetaryPolicyUpdate": "3346000"
+	},
+ ...
+ }
+ ```
+* mastery/mastery.json
+ ```json
+ { 
+ ...
+ "params": {
+		"gasLimitBoundDivisor": "0x0400",
+		"registrar" : "0xe3389675d0338462dC76C6f9A3e432550c36A142000000000000000000000000",
+		"maximumExtraDataSize": "0x20",
+		"minGasLimit": "0x100590",
+                "monetaryPolicyUpdate": "2393000"
+	},
+ ...
+ }
 ```
