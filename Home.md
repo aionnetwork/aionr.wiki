@@ -17,7 +17,7 @@ The AionR is Rust based implementation. The code structure of AionR is:
 * **[stratum]** - the stratum implementation for customed miner
 * **[sync]** - peer-to-peer, node sync implementation
 * **[util]** - utility tools
-* **[vms]**  - fastVM and solidity compiler
+* **[vms]**  - fastVM, solidity compiler and AVM
 
 ## Resources
 This wiki also contains documentation on:
@@ -26,3 +26,4 @@ This wiki also contains documentation on:
 * [Genesis Block](./Genesis-(Spec)) - the gensis block field specifications
 * [Command Line Interface & Configuration](./CMD-&-Config) - CLI and configuration file document
 * *Tutorials* - Check out the Tutorials section on the right. They can help you get familiar with AionR.
+* [AVM](https://docs.aion.network/docs/aion-virtual-machine) - Introduction to AVM and AVM contract tutorials.
