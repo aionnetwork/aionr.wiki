@@ -27,6 +27,7 @@
 ## Dependent Libraries:
 * JDK 11 or higher :new:
   * [jdk-11.0.1.tar.zip](https://download.java.net/java/GA/jdk11/13/GPL/openjdk-11.0.1_linux-x64_bin.tar.gz)
+*Running environment JRE version must be equal to or higher than the building environment JDK. Building and Running with JDK 11 is recommended*
 * g++, gcc
 * libboost-all-dev: version 1.65.0
 * libzmq3-dev
