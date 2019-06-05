@@ -137,14 +137,23 @@ To find the complete configuration options, see [AionR Configuration](./CMD-&-Co
 
 AionR Kernel allows users to do simple accounts managements through CLI. Go the Kernel binary directory. *If you build the Kernel from the source code, please direct to `aionr/package/<User_Defined_Package_Name>`.*
 
-To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch AionR in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network
+To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch AionR in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network. **If you want to directly interact with the binary `aion`, make sure to add local libraries into environment variables first.** :new:
+```
+export AIONR_HOME=.
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
+```
+**Otherwise, the quick run scripts will automatically setup the environment variables.**
 
 1. create an account from CLI
 ```bash
-# In aionr package folder, enter
+# In aionr package folder, if you want to start with the binary, set up local libraries
+export AIONR_HOME=.
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
+# run the binary.
 ./aion [options] account new
 
-# quick run script example to create a new account in Mastery network
+
+# Or using quick run script example to create a new account in Mastery network
 ./mastery.sh account new
 ```
 2. import accounts from existing aion keystore files
