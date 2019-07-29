@@ -159,6 +159,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
 2. import accounts from existing aion keystore files
 ```bash
 # In aionr package folder, enter
+export AIONR_HOME=.
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
 ./aion [options] account import <path/to/keystore/files>
 
 # quick run script example to import account in Mainnet network
@@ -167,6 +169,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
 3. import account from private keys
 ```bash
 # In aionr package folder, enter
+export AIONR_HOME=.
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
 ./aion [options] account import-by-key <private key>
 
 # quick run script example to import account from a private key into the custom network
@@ -199,6 +203,11 @@ The binary package contains:
   
   └── libs                      # dependencies
 ```
+ **If you want to directly launch the kernel with the binary `aion`, make sure to add local libraries into environment variables first.** :new:
+```bash
+export AIONR_HOME=.
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
+```
 
 In package directory, to run:
 ```bash
@@ -219,15 +228,15 @@ boot_nodes = [] # list of node_id
 Switching a configuration file changes the connecting network.
 * To launch AionR Kernel for Mainnet:
   * `./aion` launches with default settings and will create config.toml in $BASE(`$HOME/.aion`) directory if no config.toml exists. 
-  * **OR** use the quick run script: `./mainnet.sh` 
+  * **OR** use the quick run script: `./mainnet.sh` *(The quick-run script has added local libraries into environment variables)* 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=mainnet/mainnet.toml`
 
 * To launch AionR Kernel for Mastery:
-  * Use the quick run script: `./mastery.sh` 
+  * Use the quick run script: `./mastery.sh` *(The quick-run script has added local libraries into environment variables)* 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=mastery/mastery.toml`
 
 * To launch AionR Kernel for a customed network:
-  * Use the quick run script: `./custom.sh` 
+  * Use the quick run script: `./custom.sh` *(The quick-run script has added local libraries into environment variables)* 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=custom/custom.toml`
 
 
