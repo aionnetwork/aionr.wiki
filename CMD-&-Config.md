@@ -2,8 +2,6 @@
 ## CMD
 Parameter prioritization at startup： CMD > config > default    
 ├─ [SUBCMD](#subcmd)<br>
-│   ├─ [daemon](#daemon)  
-│   │   └─[daemon pid file](#daemon-pid-file)  
 │   ├─ [account](#account)  
 │   │   ├─ [account new](#account-new)  
 │   │   ├─ [account list](#account-list)  
@@ -27,21 +25,19 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [version](#version)  
      │   ├─ [no config](#no-config)  
      │   ├─ [default config](#default-config)  
-     │   ├─ [no seal check](#no-seal-check)  
      │   └─ [config](#config)  
      ├─ [Account Options](#account-options)  
-     │   ├─ [fast unlock](#fast-unlock)  
+     │   ├─ [fast signing](#fast-signing)  
      │   ├─ [keys iterations](#keys-iterations)  
      │   ├─ [refresh time](#refresh-time)  
      │   ├─ [unlock](#unlock)  
+     │   ├─ [stake contract](#stake-contract)  
      │   └─ [password](#password)  
      ├─ [Network Options](#network-options)  
-     │   ├─ [sync from boot nodes only](#sync-from-boot-nodes-only)  
      │   ├─ [max peers](#max-peers)  
      │   ├─ [net id](#net-id)  
      │   ├─ [local node](#local-node)  
-     │   ├─ [boot nodes](#boot-nodes)  
-     │   └─ [ip black list](#ip-black-list)  
+     │   └─ [boot nodes](#boot-nodes)  
      ├─ [RPC Options](#rpc-options)  
      │   └─ [rpc processing threads](#rpc-processing-threads)  
      ├─ [Http Options](#http-options)  
@@ -64,17 +60,6 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [no ipc](#no-ipc)  
      │   ├─ [ipc path](#ipc-path)  
      │   └─ [ipc apis](#ipc-apis)  
-     ├─ [Wallet Options](#wallet-options)  
-     │   ├─ [enable wallet](#enable-wallet)  
-     │   ├─ [secure connect](#secure-connect)  
-     │   ├─ [wallet interface](#wallet-interface)  
-     │   ├─ [wallet port](#wallet-port)  
-     │   └─ [zmq key path](#zmq-key-path)  
-     ├─ [Stratum Options](#stratum-options)  
-     │   ├─ [no stratum](#no-stratum)  
-     │   ├─ [stratum interface](#stratum-interface)  
-     │   ├─ [stratum port](#stratum-port)  
-     │   └─ [stratum secret](#stratum-secret)  
      ├─ [Sealing/Mining Options](#sealing/mining-options)  
      │   ├─ [force sealing](#force-sealing)  
      │   ├─ [remove solved](#remove-solved)  
@@ -82,7 +67,6 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [dynamic gas price](#dynamic-gas-price)  
      │   ├─ [reseal on txs](#reseal-on-txs)  
      │   ├─ [reseal min period](#reseal-min-period)  
-     │   ├─ [reseal max period](#reseal-max-period)  
      │   ├─ [work queue size](#work-queue-size)  
      │   ├─ [relay set](#relay-set)  
      │   ├─ [gas floor target](#gas-floor-target)  
@@ -102,7 +86,6 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [tx time limit](#tx-time-limit)  
      │   └─ [extra data](#extra-data)  
      ├─ [Database Options](#database-options)  
-     │   ├─ [no persistent txqueue](#no-persistent-txqueue)  
      │   ├─ [disable wal](#disable-wal)  
      │   ├─ [scale verifiers](#scale-verifiers)  
      │   ├─ [pruning](#pruning)  
@@ -110,8 +93,8 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [pruning memory](#pruning-memory)  
      │   ├─ [cache size blocks](#cache-size-blocks)  
      │   ├─ [cache size queue](#cache-size-queue)  
-     │   └─ [cache size state](#cache-size-state)  
-     ├─ [db compaction](#db-compaction)  
+     │   ├─ [cache size state](#cache-size-state)  
+     │   ├─ [db compaction](#db-compaction)  
      │   ├─ [fat db](#fat-db)  
      │   ├─ [cache size](#cache-size)  
      │   └─ [num verifiers](#num-verifiers)  
@@ -142,18 +125,17 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [base_path](#base-path)  
 │   └─ [db_path](#db-path)  
 ├─ [account](#account-options)  
-│   ├─ [fast_unlock](#fast-unlock)  
+│   ├─ [fast signing](#fast-signing)  
 │   ├─ [keys_iterations](#keys-iterations)  
 │   ├─ [refresh_time](#refresh-time)  
 │   ├─ [unlock](#unlock)  
+│   ├─ [stake contract](#stake-contract)  
 │   └─ [password](#password)  
 ├─ [network](#network-options)  
-│   ├─ [sync_from_boot_nodes_only](#sync-from-boot-nodes-only)  
 │   ├─ [max_peers](#max-peers)  
 │   ├─ [net_id](#net-id)  
 │   ├─ [local_node](#local-node)  
-│   ├─ [boot_nodes](#boot-nodes)  
-│   └─ [ip_black_list](#ip-black-list)  
+│   └─ [boot_nodes](#boot-nodes)  
 ├─ [rpc](#rpc-options)  
 │   └─ [processing_threads](#rpc-processing-threads)  
 ├─ [http](#http-options)  
@@ -176,17 +158,6 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [disable](#no-ipc)  
 │   ├─ [path](#ipc-path)  
 │   └─ [apis](#ipc-apis)  
-├─ [wallet](#wallet-options)  
-│   ├─ [disable](#enable-wallet)  
-│   ├─ [secure_connect](#secure-connect)  
-│   ├─ [interface](#wallet-interface)  
-│   ├─ [port](#wallet-port)  
-│   └─ [zmq_key_path](#zmq-key-path)  
-├─ [stratum](#stratum-options)  
-│   ├─ [disable](#no-stratum)  
-│   ├─ [interface](#stratum-interface)  
-│   ├─ [port](#stratum-port)  
-│   └─ [secret](#stratum-secret)  
 ├─ [mining](#sealing/mining-options)  
 │   ├─ [force_sealing](#force-sealing)  
 │   ├─ [remove_solved](#remove-solved)  
@@ -194,7 +165,6 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [dynamic_gas_price](#dynamic-gas-price)  
 │   ├─ [reseal_on_txs](#reseal-on-txs)  
 │   ├─ [reseal_min_period](#reseal-min-period)  
-│   ├─ [reseal_max_period](#reseal-max-period)  
 │   ├─ [work_queue_size](#work-queue-size)  
 │   ├─ [relay_set](#relay-set)  
 │   ├─ [gas_floor_target](#gas-floor-target)  
@@ -214,7 +184,6 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [tx_time_limit](#tx-time-limit)  
 │   └─ [extra_data](#extra-data)  
 ├─ [db](#database-options)  
-│   ├─ [no_persistent_txqueue](#no-persistent-txqueue)  
 │   ├─ [disable_wal](#disable-wal)  
 │   ├─ [scale_verifiers](#scale-verifiers)  
 │   ├─ [pruning](#pruning)  
@@ -234,19 +203,6 @@ You can use `$ ./aion --no-config` to start aion without config file.
      └─ [log_file](#log-file)  
 
 ## SUBCMD  
-### daemon  
-Use Aion as a daemon
-```
-$ aion daemon
-```
-#### daemon pid file  
-```
-$ aion daemon <PID-FILE>
-```
-
-> **PID-FILE**: Path to the pid file  
-> **This argument must be included when running this subcommand.**  
-
 ### account  
 Account management operations
 ```
@@ -429,11 +385,6 @@ Don't load a configuration file.
 $ aion --default-config
 ```
 Print DEFAULT configuration to $HOME/.aion/default_config.toml.  
-#### no seal check  
-```
-$ aion --no-seal-check
-```
-Skip block seal check. Used to make import and export blocks faster, if checking seal is not necessary.  
 #### config  
 ```
 $ aion -c/--config=[CONFIG]
@@ -449,15 +400,15 @@ Specify a configuration. CONFIG may be a configuration file .
 >[account]
 >```
 
-#### fast unlock  
+#### fast signing  
 ```
-$ aion --fast-unlock
+$ aion --fast-signing
 ```
 Use drastically faster unlocking mode. This setting causes raw secrets to be stored unprotected in memory, so use with care.  
 >**config:**  
 >```
 >[account]
->fast_unlock = false
+>fast_signing = false
 >```
 
 #### keys iterations  
@@ -520,21 +471,25 @@ Provide a list of files containing passwords for unlocking accounts. Leading and
 >* e.g.:`password = "/root/password"` 
 
 
+#### stake contract  
+```
+$ aion --stake-contract=[ADDRESS]
+```
+* e.g.:`--stake-contract="0xa0cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafeca" ` 
+
+Specify the PoS staking contract address.    
+>**config:**  
+>```
+>[account]
+>#stake_contract = None
+>```
+>* e.g.:`stake_contract = "0xa0cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafeca"` 
+
+
 ### Network Options  
 >**config:**  
 >```
 >[network]
->```
-
-#### sync from boot nodes only  
-```
-$ aion --sync-boot-nodes-only
-```
-Indicates if only sync from bootnodes.  
->**config:**  
->```
->[network]
->sync_from_boot_nodes_only = false
 >```
 
 #### max peers  
@@ -601,21 +556,6 @@ Override the boot nodes from our chain. NODES should be p2p nodes.
 >boot_nodes = ["p2p://c33d1066-8c7e-496c-9c4e-c89318280274@13.92.155.115:30303", "p2p://c33d2207-729a-4584-86f1-e19ab97cf9ce@51.144.42.220:30303", "p2p://c33d302f-216b-47d4-ac44-5d8181b56e7e@52.231.187.227:30303", "p2p://c33d4c07-6a29-4ca6-8b06-b2781ba7f9bf@191.232.164.119:30303", "p2p://c33d5a94-20d8-49d9-97d6-284f88da5c21@13.89.244.125:30303", "p2p://741b979e-6a06-493a-a1f2-693cafd37083@66.207.217.190:30303"]
 >```
 
-#### ip black list  
-```
-$ aion --black_ip_list=[IPs]
-```
-
-IP list whose connecting requests are to be rejected.  
-*default: []*  
->**config:**  
->```
->[network]
->ip_black_list = []
->```
->* e.g.:`ip_black_list = ["1.2.3.4","2.3.4.5"]` 
-
-
 ### Rpc Options  
 >**config:**  
 >```
@@ -671,14 +611,14 @@ Specify the port portion of the HTTP API server.
 ```
 $ aion --http-interface=[IP]
 ```
-* e.g.:`--http-interface=local ` 
+* e.g.:`--http-interface="127.0.0.1" ` 
 
 Specify the hostname portion of the HTTP API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
 *default: "local"*  
 >**config:**  
 >```
 >[http]
->interface = "local"
+>interface = "127.0.0.1"
 >```
 
 #### http apis  
@@ -781,14 +721,14 @@ Specify the port portion of the WebSockets server.
 ```
 $ aion --ws-interface=[IP]
 ```
-* e.g.:`--ws-interface=local ` 
+* e.g.:`--ws-interface="127.0.0.1" ` 
 
 Specify the hostname portion of the WebSockets server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
 *default: "local"*  
 >**config:**  
 >```
 >[websockets]
->interface = "local"
+>interface = "127.0.0.1"
 >```
 
 #### ws apis  
@@ -907,136 +847,6 @@ Specify custom API set available via JSON-RPC over IPC. Possible name are web3, 
 >apis = ["all", "-pubsub"]
 >```
 
-
-### Wallet Options  
->**config:**  
->```
->[wallet]
->```
-
-#### enable wallet  
-```
-$ aion --enable-wallet
-```
-Enable Wallet API  
->**config:**  
->```
->[wallet]
->disable = false
->```
-
-#### secure connect  
-```
-$ aion --secure-connect
-```
-Run wallet server for secure connect  
->**config:**  
->```
->[wallet]
->secure_connect = false
->```
-
-#### wallet interface  
-```
-$ aion --wallet-interface=[IP]
-```
-* e.g.:`--wallet-interface=local ` 
-
-Specify the hostname portion of the Wallet API server, IP should be an interface's IP address, or all (all interfaces) or local. all means 0.0.0.0 , local means 127.0.0.1 .  
-*default: "local"*  
->**config:**  
->```
->[wallet]
->interface = "local"
->```
-
-#### wallet port  
-```
-$ aion --wallet-port=[PORT]
-```
-* e.g.:`--wallet-port=8547 ` 
-
-Specify the port portion of the Wallet API server.  
-*default: 8547*  
->**config:**  
->```
->[wallet]
->port = 8547
->```
-
-#### zmq key path  
-```
-$ aion --zmq-key-path=[PATH]
-```
-
-Specify zmq key path for wallet server secure connect   
->**config:**  
->```
->[wallet]
->#zmq_key_path = None
->```
->* e.g.:`zmq_key_path = "/root/.aion/zmq"` 
-
-
-### Stratum Options  
->**config:**  
->```
->[stratum]
->```
-
-#### no stratum  
-```
-$ aion --no-stratum
-```
-Run Stratum server for miner push notification.  
->**config:**  
->```
->[stratum]
->disable = false
->```
-
-#### stratum interface  
-```
-$ aion --stratum-interface=[IP]
-```
-* e.g.:`--stratum-interface=local ` 
-
-Interface address for Stratum server. all means 0.0.0.0 , local means 127.0.0.1 .  
-*default: "local"*  
->**config:**  
->```
->[stratum]
->interface = "local"
->```
-
-#### stratum port  
-```
-$ aion --stratum-port=[PORT]
-```
-* e.g.:`--stratum-port=8008 ` 
-
-Port for Stratum server to listen on.  
-*default: 8008*  
->**config:**  
->```
->[stratum]
->port = 8008
->```
-
-#### stratum secret  
-```
-$ aion --stratum-secret=[STRING]
-```
-
-Secret for authorizing Stratum server for peers.  
->**config:**  
->```
->[stratum]
->#secret = None
->```
->* e.g.:`secret = "9b64f3ba5f081016196467331d5b4568835a634e81c575d70352fbf9d9733d72"` 
-
-
 ### Sealing/Mining Options  
 >**config:**  
 >```
@@ -1113,20 +923,6 @@ Specify the minimum time between reseals from incoming transactions. MS is time 
 >```
 >[mining]
 >reseal_min_period = 4000
->```
-
-#### reseal max period  
-```
-$ aion --reseal-max-period=[MS]
-```
-* e.g.:`--reseal-max-period=120000 ` 
-
-Specify the maximum time since last block to enable force-sealing. MS is time measured in milliseconds.  
-*default: 120000*  
->**config:**  
->```
->[mining]
->reseal_max_period = 120000
 >```
 
 #### work queue size  
@@ -1386,17 +1182,6 @@ Specify a custom extra-data for authored blocks, no more than 32 characters.
 >**config:**  
 >```
 >[db]
->```
-
-#### no persistent txqueue  
-```
-$ aion --no-persistent-txqueue
-```
-Don't save pending local transactions to disk to be restored whenever the node restarts.  
->**config:**  
->```
->[db]
->no_persistent_txqueue = false
 >```
 
 #### disable wal  
