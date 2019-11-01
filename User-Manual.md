@@ -81,7 +81,7 @@ Or
 
 ## Configures
 ### Data Location
-The release packages come with the configure toml files and genesis files for Mainnet, Mastery, and other network. If Rust Kernel first starts without any option, it will generate a hidden BASE directory `$HOME/.aion` and the default configuration file `config.toml` connecting to Mainnet. The .aion BASE contains with 
+The release packages come with the configure toml files and genesis files for Mainnet, Mastery, Amity and other custom networks. If Rust Kernel first starts without any option, it will generate a hidden BASE directory `$HOME/.aion` and the default configuration file `config.toml` connecting to Mainnet. The .aion BASE contains with 
  * cache - the cache data of Rust Kernel
  * chains - the database of each chain
  * keys - the accounts of each chain
@@ -137,7 +137,7 @@ To find the complete configuration options, see [AionR Configuration](./CMD-&-Co
 
 AionR Kernel allows users to do simple accounts managements through CLI. Go the Kernel binary directory. *If you build the Kernel from the source code, please direct to `aionr/package/<User_Defined_Package_Name>`.*
 
-To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch AionR in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network. **If you want to directly interact with the binary `aion`, make sure to add local libraries into environment variables first.** :new:
+To manage a specific network or a specific chain, use `--config` or `--chain` options in commands; otherwise, the Kernel will perform the operations on Mainnet by default. To launch AionR in a specific network easily, we provide quick run script `mainnet.sh`, `mastery.sh`, `amity.sh` and `custom.sh`. You can use them instead of `aion` to manage your accounts for each network. **If you want to directly interact with the binary `aion`, make sure to add local libraries into environment variables first.** :new:
 ```
 export AIONR_HOME=.
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$AIONR_HOME/libs
@@ -200,6 +200,11 @@ The binary package contains:
   │   ├── mastery.json          # mastery network genesis block file
   │   └── mastery.toml          # mastery network configuration
   ├── mastery.sh                # mastery network quick launch script
+
+  ├── amity                     # amity network setting directory
+  │   ├── amity.json            # amity network genesis block file
+  │   └── amity.toml            # amity network configuration
+  ├── amity.sh                  # amity network quick launch script
   
   └── libs                      # dependencies
 ```
@@ -234,6 +239,10 @@ Switching a configuration file changes the connecting network.
 * To launch AionR Kernel for Mastery:
   * Use the quick run script: `./mastery.sh` *(The quick-run script has added local libraries into environment variables)* 
   * **OR** use `--config` option and the configuration file in the package: `./aion --config=mastery/mastery.toml`
+
+* To launch AionR Kernel for Amity:
+  * Use the quick run script: `./amity.sh` *(The quick-run script has added local libraries into environment variables)* 
+  * **OR** use `--config` option and the configuration file in the package: `./aion --config=amity/amity.toml`
 
 * To launch AionR Kernel for a customed network:
   * Use the quick run script: `./custom.sh` *(The quick-run script has added local libraries into environment variables)* 
