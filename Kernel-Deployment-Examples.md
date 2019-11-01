@@ -1,7 +1,7 @@
 After setup the system environment, you can get AionR Kernel binary package from [Release Page](../releases), including:
 * an executable binary file: aion
-* 3 folders that contains configuration and genesis block file for Mainnet, Mastery and custom(solo) network
-* 3 quick run shell scripts for Mainnet, Mastery and custom(solo) network
+* 4 folders that contains configuration and genesis block file for Mainnet, Mastery, Amity and custom(solo) network
+* 4 quick run shell scripts for Mainnet, Mastery, Amity and custom(solo) network
 
 ## Quick Run Execution on Mainnet, Mastery, Amity and Custom network
 We recommend launching AionR with prepared quick run scripts: `mainnet.sh`, `mastery.sh`, `amity.sh` and `custom.sh`. The quick run scripts will load the *.toml and *.json from each network directory. Kernel will print **configuration path**, **genesis file path**, **db directory** and **keystore location** at the top of its log.
