@@ -12,11 +12,6 @@ interface = "local"
 origins = ["none"]  #  equivalent to []
 hosts = ["none"]    #  equivalent to []
 
-[wallet]
-interface = "local"
-
-[stratum]
-interface = "local"
 ```
 
 ## Enable Remote Connections
