@@ -159,17 +159,22 @@ Gets a block information by its block hash.
     - hash: DATA(32-bytes). Block hash.
     - logsBloom: DATA(256-bytes).
     - miner: ADDRESS. The account of the miner mined this block
-    - nonce: DATA(32-bytes). Hash of the generated proof-of-work.
+    
     - number: QUANTITY(number). The block number.
     - parentHash: DATA(32-bytes). The parent block hash of this block.
     - receiptsRoot: DATA(32-bytes).  The root of the transaction trie of the block.
     - size: QUANTITY. The size of the block.
-    - solution: DATA.
     - stateRoot: DATA(32-bytes).  The root of the final state trie of the block.
     - timestamp: QUANTITY(number).
     - totalDifficulty: QUANTITY.
     - transactions: Array(transaction object) or Array(transaction hash). The transactions are sealed in this block.
     - transactionsRoot: DATA(32-bytes). The root of the transaction trie of the block.
+    - sealType: Hex (0x1 for PoW block; 0x2 for PoS block)
+    - nonce: DATA(32-bytes) (only for PoW block)
+    - solution: DATA (only for PoW block)
+    - seed: DATA(64-bytes) (only for PoS block)
+    - signature: DATA(64-bytes) (only for PoS block)
+    - publicKey: DATA(32-bytes) (only for PoS block)
 
 #### eth_getBlockByNumber
 Gets a block information by its block number.
