@@ -16,7 +16,6 @@
 * [Use AionR](#use-aionr)
   * [JSON RPC APIs](#json-rpc-apis)
   * [Web3](#web3)
-  * [Desktop Wallet](#desktop-wallet)
 * [External Sources](#external-sources)
 
 # AionR KERNEL
@@ -107,9 +106,6 @@ Edit config.toml to meet your needs:
 # boot_nodes are the peer node list. 
 # Each node will be present in a string "p2p://NodeID@IP:PORT"
   boot_nodes = []
-
-# ip_black_list list the suspicious ip addresses
-  ip_black_list = []
 ```
 **Notes:** If you just want to start a single node without connecting any other node, leave `boot_nodes` field to an empty array.
 
@@ -294,11 +290,8 @@ reseal_on_txs = "ext"   #reseal only the transactions from the external nodes
 check all `reseal_on_txs` options in [CMD-&-Config](./CMD-&-Config#reseal-on-txs).
 
 ### Miner for AionR Kernel
-External Miner for AionR Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. The default stratum port for AionR Kernel is 8008. You can edit it in Configuration:
-```toml
-[stratum]
-port = 8008
-```
+External Miner for AionR Kernel can be downloaded on [Release page](../releases). This miner is recommended for testing purpose. 
+
 Rust compatible Miner launch options:
 ```
 # AionR Reference Miner
@@ -341,16 +334,6 @@ AionR Kernel supports eth_*, web3_*, net_*,and personal_* APIs in [Aion Kernel(J
 
 ### Web3
 AionR is compatible with [Aion Web3](aionnetwork/aion-web3).
-
-### Desktop Wallet
-AionR also supports [Aion Desktop Wallet](https://github.com/aionnetwork/Desktop-Wallet). To open the port 8547 for Aion Wallet,
-* Start Kernel with ``` --enable-wallet ``` option
-* Or edit configuration file
- ```toml
- [wallet]
- disable = false
- ```
-The instruction of Aion Wallet, please see [Desktop Wallet](https://github.com/aionnetwork/Desktop-Wallet).
 
 ## External Sources
 * [Aion Kernel (Java)](https://github.com/aionnetwork/aion) -- Aion Network Kernel Java implementation
