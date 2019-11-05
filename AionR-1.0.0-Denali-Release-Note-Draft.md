@@ -55,3 +55,5 @@ The following configurations are no longer supported:
   * reseal_max_period
   * reseal_on_txs
   * no_persistent_txqueue
+  * options related to [stratum]
+  * options related to [wallet]
