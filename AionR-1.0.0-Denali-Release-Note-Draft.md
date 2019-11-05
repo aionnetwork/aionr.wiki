@@ -1,0 +1,57 @@
+# AionR 1.0.0 Denali Release Note
+## This release is a mandatory update.
+<b>The release reaches a milestone that the Aion network starts to transform the pure PoW consensus to a Hybrid(PoW + PoS) consensus called Unity. It also integrated the AVM 2.0 and other new features like meta-transaction, beacon hash, and runtime multiple AVM versions support. This release requires configuration update, please read the Migration guide before upgrading.</b>
+
+## Features
+* Unity consensus protocol hard-fork at block 4721900
+  *  Interleaving PoW and PoS blocks
+  *  Accumulated total difficulty from both PoW and PoS blocks
+  *  Staking contracts support
+  *  PoS block signing API
+
+* AVM 2.0 integration with runtime multi AVM versions support
+
+* Others
+  *  Transactions with beacon hash
+  *  Meta-transaction
+
+## Enhancements
+  * Improved kernel modularity for better performance in high concurrency
+  * Enhanced p2p connection and better syncing strategy
+  * Enhanced transaction storage and block production
+
+## Bug fix:
+A few security risks are fixed
+
+## Migration guide:
+The AionR 1.0.0 is compatible with the database of 0.2.6-1 or earlier versions. You can run this new version with existing data.
+A few changes to note if you wish to migrate your previous configuration settings (taking the `main-net` for example):
+
+#### To add:
+The Unity consensus protocol brings two new configurations.
+* `stake_contract` in the `mainnet.toml`:
+```json
+[account]
+stake_contract = "0xa056337bb14e818f3f53e13ab0d93b6539aa570cba91ce65c716058241989be9"
+```
+* `UnityUpdate` in `mainnet.json`:
+```json
+{ ... "params": { ... "unityUpdate": "4721900" }, ... }
+```
+
+#### To change:
+* In `mainnet.json`, switch from `POWEquihashEngine` to `UnityEngine`:
+```json
+{ ... "engine": { "UnityEngine": { "params": { ... } } }, ... }
+```
+* In `mainnet.toml`, change from `fast_unlock` to `fast_signing`
+
+#### To remove:
+The following configurations are no longer supported:
+* cmd:
+  * daemon
+* config:
+  * no_seal_check
+  * reseal_max_period
+  * reseal_on_txs
+  * no_persistent_txqueue
