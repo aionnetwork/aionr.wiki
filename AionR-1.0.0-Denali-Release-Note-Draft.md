@@ -23,13 +23,17 @@
 ## Bug fix:
 A few security risks are fixed
 
+## Changes:
+* Aion Desktop wallet is no longer supported. Instead, we recommend users to use the new Aion staking tool for account management.
+* Mining with stratum protocol (through TCP long connection) is no longer supported. Instead, we recommend users to mine with Aion mining pool tools.
+
 ## Migration guide:
 The AionR 1.0.0 is compatible with the database of 0.2.6-1 or earlier versions. You can run this new version with existing data.
 A few changes to note if you wish to migrate your previous configuration settings (taking the `main-net` for example):
 
 #### To add:
 The Unity consensus protocol brings two new configurations.
-* `stake_contract` in the `mainnet.toml`:
+* `stake_contract` in `mainnet.toml`:
 ```json
 [account]
 stake_contract = "0xa056337bb14e818f3f53e13ab0d93b6539aa570cba91ce65c716058241989be9"
@@ -57,3 +61,5 @@ The following configurations are no longer supported:
   * no_persistent_txqueue
   * options related to [stratum]
   * options related to [wallet]
+  * sync_boot_nodes_only (temporarily disabled. Will add back soon)
+  * black_ip_list  (temporarily disabled. Will add back soon)
