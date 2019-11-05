@@ -44,7 +44,7 @@ stake_contract = "0xa056337bb14e818f3f53e13ab0d93b6539aa570cba91ce65c71605824198
 ```json
 { ... "engine": { "UnityEngine": { "params": { ... } } }, ... }
 ```
-* In `mainnet.toml`, change from `fast_unlock` to `fast_signing`
+* In `mainnet.toml`, change the name of the option `fast_unlock` to `fast_signing` (if applicable)
 
 #### To remove:
 The following configurations are no longer supported:
