@@ -1,6 +1,6 @@
 # AionR 1.0.0 Denali Release Note
 ## This release is a mandatory update.
-<b>The release reaches a milestone that the Aion network starts to transform the pure PoW consensus to a Hybrid(PoW + PoS) consensus called Unity. It also integrated the AVM 2.0 and other new features like meta-transaction, beacon hash, and runtime multiple AVM versions support. This release requires configuration update, please read the Migration guide before upgrading.</b>
+<b>This release is a milestone release and the network consensus is changing from a pure PoW consensus to Unity, a hybrid (PoW + PoS) consensus. New features such as AVM upgrade to v2.0, meta-transaction, beacon hash, and runtime multi-AVM version support are also part of the release. This release requires configuration update, please read the Migration guide before upgrading.</b>
 
 ## Features
 * Unity consensus protocol hard-fork at block 4721900
@@ -24,6 +24,7 @@
 A few security risks are fixed
 
 ## Changes:
+* Rebrand from Aion to OAN
 * Aion Desktop wallet is no longer supported. Instead, we recommend users to use the new Aion staking tool for account management.
 * Mining with stratum protocol (through TCP long connection) is no longer supported. Instead, we recommend users to mine with Aion mining pool tools.
 
