@@ -6,16 +6,12 @@ The AionR is Rust based implementation. The code structure of AionR is:
 * **[aion]** - the main work-flow of AionR kernel from launching to termination
 * **[core]** - the AionR core functionality interface
 * **[db]**   - the AionR database implementation
-* **[equihash]** - the equihash library
 * **[json]** - the library to process json related data
 * **[keystore]** - the tool that mananges keystore
-* **[local-store]** - the library to holding local transaction caches
 * **[machine]** - generalization of a state machine for a consensus engine
-* **[pb-api]** - Aion Desktop Wallet related APIs implementation
 * **[rpc]** - HTTP, WebSocket, and IPC jsonRPC implementation
 * **[scripts]** - development and testing related scripts
-* **[stratum]** - the stratum implementation for customed miner
-* **[sync]** - peer-to-peer, node sync implementation
+* **[p2p]** - peer-to-peer, node p2p implementation
 * **[util]** - utility tools
 * **[vms]**  - fastVM, solidity compiler and AVM
 
