@@ -10,7 +10,7 @@ The AionR is Rust based implementation. The code structure of AionR is:
 * **[keystore]** - the tool that mananges keystore
 * **[machine]** - generalization of a state machine for a consensus engine
 * **[rpc]** - HTTP, WebSocket, and IPC jsonRPC implementation
-* **[scripts]** - development and testing related scripts
+* **[resources]** - development and testing related scripts, genesis files and config files
 * **[p2p]** - peer-to-peer, node p2p implementation
 * **[util]** - utility tools
 * **[vms]**  - fastVM, solidity compiler and AVM
