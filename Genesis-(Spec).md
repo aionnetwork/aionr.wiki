@@ -9,9 +9,9 @@
 　　For example: data_dir is `mainnet` which means db path of this chain is `~/.aion/chains/mainnet/db...`  
 ### engine
 　　type:Engine  
-　　Engine is an enum with three elements `POWEquihashEngine(POWEquihashEngine)`, `Null(NullEngine)` and `InstantSeal`.  
+　　Engine is an enum with two elements `UnityEngine(UnityEngine)` and `Null(NullEngine)`.  
 　　Set kind of engine and its parameters.
-> #### POWEquihashEngine
+> #### UnityEngine
 
 >> #### params
 
@@ -35,14 +35,22 @@
 　　Block reward for block which number is larger than `rampupUpperBound`.
 >>> ##### difficultyBoundDivisor 
 　　type: *Option<Uint\>*  
-　　Participate in the calculation of the difficulty unit of change.
+　　Participate in the calculation of the difficulty unit of change before unity update.
+>>> ##### difficultyBoundDivisorUnity 
+　　type: *Option<u64\>*  
+　　Participate in the calculation of the difficulty unit of change after unity update.
 >>> ##### blockTimeLowerBound
 　　type: *Option<u64\>*  
 　　Lower bound of blocks interval.
 >>> ##### blockTimeUpperBound
 　　type: *Option<u64\>*  
 　　Upper bound of blocks interval.
->>> ##### minimumDifficulty
+>>> ##### blockTimeUnity
+　　type: *Option<u64\>*  
+　　Unity blocks interval.
+>>> ##### minimumPoWDifficulty
+　　type: *Option<Uint\>*  
+>>> ##### minimumPoSDifficulty
 　　type: *Option<Uint\>*  
 
 > #### NullEngine
@@ -51,9 +59,6 @@
 
 >>> ##### blockReward
 　　type: *Option<Uint\>*  
-
-> #### InstantSeal
-　　Temporarily reserved
 
 ### params 
 > #### maximumExtraDataSize
@@ -72,6 +77,12 @@
 > #### transactionPermissionContract
 　　type: *Option<Address\>*  
 　　Transaction permission contract address.  
+> #### monetaryPolicyUpdate
+　　type: *Option<Uint\>*  
+　　Monetary policy update block number.  
+> #### unityUpdate
+　　type: *Option<Uint\>*  
+　　Unity update block number.  
 
 ### genesis
 > #### seal
