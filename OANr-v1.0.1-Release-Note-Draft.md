@@ -1,4 +1,4 @@
-# OANr v1.0.1 Denali Release Note
+# OANr v1.0.1 Release Note
 ## This release is a mandatory update.
 <b>This release fixed two critical bugs for the v1.0.0 release.</b>
 
