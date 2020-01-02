@@ -1387,6 +1387,6 @@ $ aion --log-config="log_file_path"
 ```
 * e.g.:`--log-config="/var/aionr/log"` 
 
-[Log Grammar](./Log-Targets)
+[Log Grammar](./Log-Config)
 
 ***
