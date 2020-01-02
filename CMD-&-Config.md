@@ -1378,36 +1378,15 @@ Specify all modules' log level. LEVEL may be one of: off, error, warn, info, deb
 >level = "info"
 >```
 
-#### log targets  
-```
-$ aion --log-targets=[LOGGINGs]...
-```
-* e.g.:`--log-targets=vm=trace,"sync=warn" ` 
+#### log config
 
-Specify the log target you want and specify it's log level. Must conform to the same format as RUST_LOG.eq 'own_tx=debug'.  
-[Targets Table](./Log-Targets)  
-**This argument can have multiple.**  
-*default: []*  
->**config:**  
->```
->[log]
->targets = []
->```
->* e.g.:`targets =["vm=trace","sync=warn"]` 
+Since OANr-v1.1, a new log framework is used aiming at log division and compression. And new config grammar is introduced, namely `yaml` which is widely used as format of configuration.
 
-#### log file  
 ```
-$ aion --log-file=[FILENAME]
+$ aion --log-config="log_file_path"
 ```
-* e.g.:`--log-file="/root/logfile" ` 
+* e.g.:`--log-config="/var/aionr/log"` 
 
-Specify a filename into which logging should be appended.  
->**config:**  
->```
->[log]
->#log_file = None
->```
->* e.g.:`log_file = "/root/logfile"` 
-
+[Log Grammar](./Log-Targets)
 
 ***
