@@ -3,7 +3,7 @@
 <b>This release includes new features such as AVM upgrade to v2.1 and log module upgrade. This release requires configuration update, please read the Migration guide before upgrading.</b>
 
 ## Features
-* AVM v2.1 (with more details if applicable)
+* AVM v2.1 (with more details)
 
 * Upgrade log module
   * runtime-changeable log configuration 
@@ -12,15 +12,14 @@
 ## Enhancements
   * Enhanced launch script
   * Enhanced sync static printing
-  * Reduced cpu usage of p2p threads(?)
+  * Reduced cpu usage of p2p threads
   * Reduced debug log printing
 
 ## Changes
   * Two release packages for Ubuntu 16.04 and 18.04
 
 ## Bug fix:
-  * Fixed a bug that the node may stop syncing due to invalid block errors (if ARK-132 finished)
-  * Fixed a bug that the node may stuck due to special fvm txs. (if applicable)
+  * Fixed a bug that the node may stuck due to special fvm txs. 
   * Fixed a bug that cannot run binary file without specified config file and spec file.
   * Fixed hash rate calculation for Unity.
 
