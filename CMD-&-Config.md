@@ -27,13 +27,13 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [default config](#default-config)  
      │   └─ [config](#config)  
      ├─ [Account Options](#account-options)  
-     │   ├─ [fast signing](#fast-signing)  
      │   ├─ [keys iterations](#keys-iterations)  
      │   ├─ [refresh time](#refresh-time)  
      │   ├─ [unlock](#unlock)  
      │   ├─ [stake contract](#stake-contract)  
      │   └─ [password](#password)  
      ├─ [Network Options](#network-options)  
+     │   ├─ [sync from boot nodes only](#sync-from-boot-nodes-only)  
      │   ├─ [max peers](#max-peers)  
      │   ├─ [net id](#net-id)  
      │   ├─ [local node](#local-node)  
@@ -99,10 +99,7 @@ Parameter prioritization at startup： CMD > config > default
      │   ├─ [cache size](#cache-size)  
      │   └─ [num verifiers](#num-verifiers)  
      └──[Log Options](#log-options)  
-          ├─ [no color](#no-color)  
-          ├─ [log level](#log-level)  
-          ├─ [log targets](#log-targets)  
-          └─ [log file](#log-file)  
+          └─ [log config](#log-config)  
 
 ## Config
 ### Location
@@ -125,13 +122,13 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [base_path](#base-path)  
 │   └─ [db_path](#db-path)  
 ├─ [account](#account-options)  
-│   ├─ [fast signing](#fast-signing)  
 │   ├─ [keys_iterations](#keys-iterations)  
 │   ├─ [refresh_time](#refresh-time)  
 │   ├─ [unlock](#unlock)  
 │   ├─ [stake contract](#stake-contract)  
 │   └─ [password](#password)  
 ├─ [network](#network-options)  
+│   ├─ [sync_from_boot_nodes_only](#sync-from-boot-nodes-only)  
 │   ├─ [max_peers](#max-peers)  
 │   ├─ [net_id](#net-id)  
 │   ├─ [local_node](#local-node)  
@@ -197,10 +194,7 @@ You can use `$ ./aion --no-config` to start aion without config file.
 │   ├─ [cache_size](#cache-size)  
 │   └─ [num_verifiers](#num-verifiers)  
 └─ [log](#log-options)  
-     ├─ [no_color](#no-color)  
-     ├─ [level](#log-level)  
-     ├─ [targets](#log-targets)  
-     └─ [log_file](#log-file)  
+     └─ [log_config](#log-config)  
 
 ## SUBCMD  
 ### account  
@@ -400,17 +394,6 @@ Specify a configuration. CONFIG may be a configuration file .
 >[account]
 >```
 
-#### fast signing  
-```
-$ aion --fast-signing
-```
-Use drastically faster unlocking mode. This setting causes raw secrets to be stored unprotected in memory, so use with care.  
->**config:**  
->```
->[account]
->fast_signing = false
->```
-
 #### keys iterations  
 ```
 $ aion --keys-iterations=[NUM]
@@ -490,6 +473,17 @@ Specify the PoS staking contract address.
 >**config:**  
 >```
 >[network]
+>```
+
+#### sync from boot nodes only  
+```
+$ aion --sync-boot-nodes-only
+```
+Indicates if only sync from bootnodes.  
+>**config:**  
+>```
+>[network]
+>sync_from_boot_nodes_only = false
 >```
 
 #### max peers  
@@ -1353,31 +1347,6 @@ Amount of verifier threads to use or to begin with, if verifier auto-scaling is 
 >[log]
 >```
 
-#### no color  
-```
-$ aion --no-color
-```
-Don't use terminal color codes in output.  
->**config:**  
->```
->[log]
->no_color = false
->```
-
-#### log level  
-```
-$ aion --log-level=[LEVEL]
-```
-* e.g.:`--log-level=info ` 
-
-Specify all modules' log level. LEVEL may be one of: off, error, warn, info, debug, trace.  
-*default: "info"*  
->**config:**  
->```
->[log]
->level = "info"
->```
-
 #### log config
 
 Since OANr-v1.1, a new log framework is used aiming at log division and compression. And new config grammar is introduced, namely `yaml` which is widely used as format of configuration.
@@ -1386,6 +1355,12 @@ Since OANr-v1.1, a new log framework is used aiming at log division and compress
 $ aion --log-config="log_file_path"
 ```
 * e.g.:`--log-config="/var/aionr/log"` 
+
+>**config:**  
+>```
+>[log]
+>config = "log_config.yaml"
+>```
 
 [Log Grammar](./Log-Config)
 
