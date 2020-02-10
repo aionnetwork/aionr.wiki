@@ -1,6 +1,6 @@
 # OANr v1.2.0 Release Note
 ## This release is a **MANDATORY** update.
-<b>This release mainly contains a security enhancement fix for an irregular mining behaviour. It is mandatory as a hard fork at block number 5371168 on Aion main net.</b>
+<b>This release mainly contains a security enhancement fix for an irregular mining behaviour. It is mandatory to follow the hard fork at block number 5371168 on Aion main net.</b>
 
 ## Migration guide:
 The OANr v1.2.0 is compatible with the database of v1.1.0 or earlier versions. You can run this new version with existing data.
