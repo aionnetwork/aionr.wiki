@@ -13,5 +13,5 @@ The OANr v1.2.1 is compatible with the database of v1.2.0 or earlier versions. Y
   * Unpack the new kernel package and run it the same way as you did before.
   * (Optional) If you want to keep your existing configuration, replace mainnet/mainnet.toml file with the desired config file.
 
-
+-------------
 Please notice that this release does not match the latest master repo. Please link to tag revision if you are looking for source codes.
