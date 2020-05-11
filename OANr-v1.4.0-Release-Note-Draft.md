@@ -3,7 +3,7 @@
 <b>This release mainly contains a security enhancement fix for block signature algorithm. 
 It is mandatory to follow the hard fork at block number [Num] on Aion main net.</b>
 
-<b>* Please note that this is the last officially supported version. This project will be maintained and upgraded by the community but the official support from the OAN foundation will end.</b>
+<b>* Please note that this is the last officially supported version. This project will still be maintained and upgraded by the community as an open source software but the official support from the OAN foundation will end.</b>
 
 ## Enhancements
   * Enhanced block signature algorithm
