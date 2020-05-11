@@ -3,7 +3,7 @@
 <b>This release mainly contains a security enhancement fix for block signature algorithm. 
 It is mandatory to follow the hard fork at block number [Num] on Aion main net.</b>
 
-<b>* Please note that this is the last Rust Kernel version. Aion will not keep maintaining Rust Kernel since next hard fork.</b>
+<b>* Please note that this is the last Rust Kernel version. OAN will not keep maintaining Rust Kernel since next hard fork.</b>
 
 ## Enhancements
   * Enhanced block signature algorithm
