@@ -6,7 +6,7 @@ It is mandatory to follow the hard fork at block number [Num] on Aion main net.<
 <b>* Please note that this is the last officially supported version. This project will still be maintained and upgraded by the community as an open source software but the official support from the OAN foundation will end.</b>
 
 ## Enhancements
-  * Enhanced block signature algorithm
+  * Enhanced PoS block signature algorithm with ECVRF random seed
   * Enhanced p2p/sync performance
 
 ## Bug fix:
