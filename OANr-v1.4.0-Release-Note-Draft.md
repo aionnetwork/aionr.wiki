@@ -12,6 +12,9 @@ It is mandatory to follow the hard fork at block number [Num] on Aion main net.<
 ## Bug fix:
   * Fixed a bug that an illegal addresses can be accessed.
   * Fixed a bug that sync stuck in some cases. 
+
+## Changes:
+  * Deprecate FVM Create, you cannot create new FVM contract after this hard fork (internal create is excluded).
   
 ## Migration guide:
 The OANr v1.4.0 is compatible with the database of v1.3.0 or earlier versions. You can run this new version with existing data.
