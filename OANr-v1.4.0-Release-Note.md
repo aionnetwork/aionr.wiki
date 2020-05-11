@@ -1,0 +1,20 @@
+# OANr v1.4.0 Release Note
+## This release is a **MANDATORY** update.
+<b>This release mainly contains a security enhancement fix for block signature algorithm. 
+It is mandatory to follow the hard fork at block number [Num] on Aion main net.</b>
+
+<b>* Please note that this is the last Rust Kernel version. Aion will not keep maintaining Rust Kernel in next hard fork.</b>
+
+## Enhancements
+  * Enhanced block signature algorithm
+  * Enhanced p2p/sync performance
+
+## Bug fix:
+  * Fixed a bug that an illegal addresses can be accessed.
+  * Fixed a bug that sync stuck in some cases. 
+  
+## Migration guide:
+The OANr v1.4.0 is compatible with the database of v1.3.0 or earlier versions. You can run this new version with existing data.
+1. Shutdown the old kernel.
+2. Unpack the new kernel package and run it the same way as you did before.
+(Optional) If you want to keep your existing configuration, replace `mainnet/mainnet.toml` file with the desired config file.
