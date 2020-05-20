@@ -1,13 +1,15 @@
 # OANr v1.4.0 Release Note
 ## This release is a **MANDATORY** update.
 <b>This release mainly contains a security enhancement fix for block signature algorithm. 
-It is mandatory to follow the hard fork at block number [Num] on Aion main net.</b>
+It is mandatory to follow the hard fork at block number **6235961** on Aion main net.</b>
 
 <b>* Please note that this is the last officially supported version. This project will still be maintained and upgraded by the community as an open source software but the official support from the OAN foundation will end.</b>
 
 ## Enhancements
   * Enhanced PoS block signature algorithm with ECVRF random seed
   * Enhanced p2p/sync performance
+  * Enhanced cache performance 
+  * Enhanced AVM performance
 
 ## Bug fix:
   * Fixed a bug that an illegal addresses can be accessed.
