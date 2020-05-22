@@ -1,6 +1,6 @@
 # OANr v1.4.0 Release Note
 ## This release is a **MANDATORY** update.
-<b>This release mainly contains a security enhancement fix for block signature algorithm. 
+<b>This release mainly contains security enhancements for block signature algorithm, FVM create deprecation and AVM upgrade. 
 It is mandatory to follow the hard fork at block number **6235961** on Aion main net.</b>
 
 <b>* Please note that this is the last officially supported version. This project will still be maintained and upgraded by the community as an open source software but the official support from the OAN foundation will end.</b>
@@ -16,6 +16,7 @@ It is mandatory to follow the hard fork at block number **6235961** on Aion main
   * Fixed a bug that sync stuck in some cases. 
 
 ## Changes:
+  * AVM upgrade to v2.2 
   * Deprecate FVM Create, you cannot create new FVM contract after this hard fork (internal create is excluded).
   
 ## Migration guide:
